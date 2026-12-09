@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CY27 Ledger" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f172a'/%3E%3Crect x='36' y='32' width='120' height='128' rx='12' fill='%231d4ed8'/%3E%3Cpath d='M60 72h72M60 100h72M60 128h46' stroke='%23ffffff' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>CY27 Productivity and Accomplishment Ledger</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #d8e0e8;
+      --border-strong: #b8c4d0;
+      --text: #1e293b;
+      --text-muted: #526071;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #f59e0b;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --neutral-badge: #e2e8f0;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      font-size: 14px;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .app-header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title { margin: 0; font-size: 17px; font-weight: 700; }
+    .brand-subtitle { margin: 2px 0 0; font-size: 12px; color: #cbd5e1; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .banner-stack {
+      max-width: 1280px;
+      margin: 10px auto 0;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .banner-backup-due { background: var(--warn-soft); border-color: var(--warn-border); color: #78350f; }
+    .banner-backup-ok { background: var(--success-soft); border-color: #86efac; color: #14532d; }
+    .banner-hygiene { background: #f1f5f9; border-color: #cbd5e1; color: #334155; font-size: 12px; }
+    .banner-guardrail { background: var(--danger-soft); border-color: #fca5a5; color: #7f1d1d; font-weight: 600; }
+
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin-top: 10px;
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 8px;
+      display: flex;
+      overflow-x: auto;
+      gap: 2px;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    .main-container {
+      max-width: 1280px;
+      margin: 14px auto 48px;
+      padding: 0 12px;
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title { margin: 0; font-size: 15.5px; font-weight: 700; }
+    .card-subtitle { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+    .kpi-value { font-size: 24px; font-weight: 700; margin: 4px 0 2px; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 640px) { .dash-grid { grid-template-columns: 1fr; } }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-3 { grid-column: span 3; }
+
+    @media (max-width: 820px) {
+      .col-8, .col-6, .col-4, .col-3 { grid-column: span 12; }
+    }
+
+    label.field-label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    .field-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 11px;
+      font-family: inherit;
+      font-size: 16px; /* Prevents iPhone Safari auto-zoom jump */
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+    }
+
+    @media (min-width: 821px) {
+      input[type="text"], input[type="date"], select, textarea { font-size: 13.5px; padding: 8px 10px; }
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15);
+    }
+
+    textarea { resize: vertical; min-height: 76px; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .tag-pill.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .quick-chip {
+      appearance: none;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-warn { background: #d97706; color: #fff; }
+    .btn-danger { background: var(--surface); color: var(--danger); border-color: #fca5a5; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--neutral-badge);
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .badge-major { background: #dbeafe; color: #1e40af; }
+    .badge-notable { background: #e0f2fe; color: #0369a1; }
+    .badge-routine { background: #f1f5f9; color: #475569; }
+    .badge-completed { background: #dcfce7; color: #166534; }
+    .badge-ongoing { background: #fef3c7; color: #92400e; }
+    .badge-awaiting { background: #ffedd5; color: #9a3412; }
+    .badge-blocked { background: #fee2e2; color: #991b1b; }
+    .badge-gap { background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 3px; }
+    .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+    .compact-list { list-style: none; margin: 0; padding: 0; }
+    .compact-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .compact-item:last-child { border-bottom: none; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+    table.ledger-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
+    .ledger-table th, .ledger-table td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .ledger-table th { background: var(--surface-alt); font-weight: 600; color: var(--text-muted); white-space: nowrap; cursor: pointer; }
+    .ledger-table tr.archived-row td { opacity: 0.6; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .review-layout { display: grid; grid-template-columns: 320px 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 900px) { .review-layout { grid-template-columns: 1fr; } }
+
+    .selector-list { max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .selector-item { padding: 10px 12px; border-bottom: 1px solid var(--border); cursor: pointer; background: var(--surface); }
+    .selector-item.active { background: var(--primary-soft); border-left: 4px solid var(--primary); }
+
+    .export-preview {
+      width: 100%;
+      min-height: 320px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      background: #0f172a;
+      color: #f1f5f9;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid #334155;
+      white-space: pre-wrap;
+    }
+
+    .empty-state { text-align: center; padding: 24px 12px; color: var(--text-muted); font-size: 13px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .divider-title {
+      margin: 16px 0 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">CY27 Productivity &amp; Accomplishment Ledger</h1>
+        <p class="brand-subtitle">Private On-Device App &bull; Works Offline &bull; Factual Record</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-action="new-quicklog">+ Quick Log</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="share-backup">Save Backup</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner-stack">
+    <div id="backupBanner" class="banner banner-backup-due">
+      <div id="backupBannerText">
+        <strong>Weekly Backup Reminder:</strong> Save a backup to your phone's Files once a week so lost or reset phones never erase your CY27 record.
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-warn" data-action="share-backup">Save Weekly Backup</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-action="go-tab" data-target="backup">Restore / CSV</button>
+      </div>
+    </div>
+
+    <div class="banner banner-hygiene">
+      <div>
+        <strong>UNCLASSIFIED / NON-SENSITIVE ONLY:</strong> Entries stay 100% on your own device. Never enter names/PII, CUI, classified info, medical/profiles/appointments, or sensitive operational details. Use generic evidence references only.
+      </div>
+    </div>
+
+    <div id="guardrailAlert" class="banner banner-guardrail" style="display:none;">
+      <div id="guardrailText"></div>
+    </div>
+  </div>
+
+  <nav class="nav-bar" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <button type="button" class="nav-tab active" data-action="go-tab" data-target="dashboard">Dashboard</button>
+      <button type="button" class="nav-tab" data-action="go-tab" data-target="quicklog">1. Quick Log</button>
+      <button type="button" class="nav-tab" data-action="go-tab" data-target="ledger">2. Ledger</button>
+      <button type="button" class="nav-tab" data-action="go-tab" data-target="review">3. Review</button>
+      <button type="button" class="nav-tab" data-action="go-tab" data-target="export">4. Export</button>
+      <button type="button" class="nav-tab" data-action="go-tab" data-target="backup">Backup</button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view-section active">
+      <div class="kpi-grid" id="dashboardKpis"></div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Open Actions &amp; Suspenses</h2>
+              <p class="card-subtitle">Ongoing, awaiting decision, blocked, or dated items</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" data-action="filter-ledger-open">Ledger</button>
+          </div>
+          <ul class="compact-list" id="dashOpenList"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Top Candidate Accomplishments</h2>
+              <p class="card-subtitle">Factual candidates for quarterly awards or EPBs</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" data-action="go-tab" data-target="export">Export</button>
+          </div>
+          <ul class="compact-list" id="dashCandidatesList"></ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Entries by Primary ALQ</h2></div>
+          <div id="dashAlqBars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Entries by Importance</h2></div>
+          <div id="dashImportanceBars"></div>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Entries Needing Evidence or Measurable Result</h2>
+              <p class="card-subtitle">Close missing numbers and references while fresh</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" data-action="go-tab" data-target="review">Monthly Review</button>
+          </div>
+          <ul class="compact-list" id="dashGapsList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. QUICK LOG -->
+    <section id="view-quicklog" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="quickLogHeading">Quick Log (&lt;60s)</h2>
+            <p class="card-subtitle">Capture plain facts right after completing work</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" data-action="reset-quicklog">Reset</button>
+        </div>
+
+        <form id="quickLogForm">
+          <input type="hidden" id="ql_id" value="" />
+          <div class="form-grid">
+            <div class="col-3">
+              <label class="field-label" for="ql_date">Date *</label>
+              <input type="date" id="ql_date" required />
+            </div>
+            <div class="col-3">
+              <label class="field-label" for="ql_workType">Work Type *</label>
+              <select id="ql_workType" required></select>
+            </div>
+            <div class="col-3">
+              <label class="field-label" for="ql_alq">Primary ALQ *</label>
+              <select id="ql_alq" required></select>
+            </div>
+            <div class="col-3">
+              <label class="field-label" for="ql_importance">Importance *</label>
+              <select id="ql_importance" required></select>
+            </div>
+
+            <div class="col-8">
+              <label class="field-label" for="ql_title">Title *</label>
+              <input type="text" id="ql_title" class="guardrail-watch" required maxlength="160" placeholder="Short factual summary (e.g., Inspected 18 section comm kits)" />
+            </div>
+            <div class="col-4">
+              <label class="field-label" for="ql_potentialUse">Potential Use *</label>
+              <select id="ql_potentialUse" required></select>
+            </div>
+
+            <div class="col-12">
+              <label class="field-label" for="ql_workCompleted">Work Completed *</label>
+              <textarea id="ql_workCompleted" class="guardrail-watch" required placeholder="Plain facts of what you did (no names/PII, medical, CUI, or sensitive details)..."></textarea>
+            </div>
+
+            <div class="col-6">
+              <label class="field-label" for="ql_output">Output or Deliverable</label>
+              <input type="text" id="ql_output" class="guardrail-watch" placeholder="e.g., Updated training tracker, SOP checklist" />
+            </div>
+            <div class="col-6">
+              <label class="field-label" for="ql_supportedOrg">Supported Org, Team, Program, or Customer</label>
+              <input type="text" id="ql_supportedOrg" class="guardrail-watch" placeholder="e.g., Ops Flight, Unit Readiness Program" />
+            </div>
+
+            <div class="col-12">
+              <label class="field-label" for="ql_evidence">Evidence Reference (Generic Only)</label>
+              <input type="text" id="ql_evidence" class="guardrail-watch" placeholder="e.g., training tracker dated 3 Dec, approved checklist" />
+              <div class="chip-group" id="evidenceChipContainer"></div>
+            </div>
+
+            <div class="col-3">
+              <label class="field-label" for="ql_status">Status *</label>
+              <select id="ql_status" required></select>
+            </div>
+            <div class="col-6">
+              <label class="field-label" for="ql_nextAction">Next Action</label>
+              <input type="text" id="ql_nextAction" class="guardrail-watch" placeholder="Optional follow-up or metric to verify" />
+            </div>
+            <div class="col-3">
+              <label class="field-label" for="ql_suspenseDate">Suspense Date</label>
+              <input type="date" id="ql_suspenseDate" />
+            </div>
+
+            <div class="col-12">
+              <label class="field-label">Tags</label>
+              <div class="chip-group" id="ql_tagsContainer"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="submit" class="btn btn-primary" id="qlSaveBtn">Save Entry</button>
+            <button type="button" class="btn btn-secondary" data-action="save-another">Save &amp; Add Another</button>
+            <button type="button" class="btn btn-secondary" data-action="save-and-review">Save &amp; Add Metrics</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. FULL LEDGER -->
+    <section id="view-ledger" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Full Ledger</h2>
+            <p class="card-subtitle">Search, filter, edit, duplicate, archive, or delete</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-secondary" data-action="reset-ledger-filters">Clear Filters</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-action="export-csv-filtered">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="col-4">
+            <label class="field-label" for="flt_search">Search</label>
+            <input type="text" id="flt_search" class="ledger-filter-input" placeholder="Keyword..." />
+          </div>
+          <div class="col-4">
+            <label class="field-label" for="flt_dateFrom">From</label>
+            <input type="date" id="flt_dateFrom" class="ledger-filter-change" />
+          </div>
+          <div class="col-4">
+            <label class="field-label" for="flt_dateTo">To</label>
+            <input type="date" id="flt_dateTo" class="ledger-filter-change" />
+          </div>
+          <div class="col-3">
+            <label class="field-label" for="flt_alq">ALQ</label>
+            <select id="flt_alq" class="ledger-filter-change"></select>
+          </div>
+          <div class="col-3">
+            <label class="field-label" for="flt_workType">Work Type</label>
+            <select id="flt_workType" class="ledger-filter-change"></select>
+          </div>
+          <div class="col-3">
+            <label class="field-label" for="flt_status">Status</label>
+            <select id="flt_status" class="ledger-filter-change"></select>
+          </div>
+          <div class="col-3">
+            <label class="field-label" for="flt_importance">Importance</label>
+            <select id="flt_importance" class="ledger-filter-change"></select>
+          </div>
+          <div class="col-4">
+            <label class="field-label" for="flt_potentialUse">Potential Use</label>
+            <select id="flt_potentialUse" class="ledger-filter-change"></select>
+          </div>
+          <div class="col-4">
+            <label class="field-label" for="flt_tag">Tag</label>
+            <select id="flt_tag" class="ledger-filter-change"></select>
+          </div>
+          <div class="col-4">
+            <label class="field-label" for="flt_archive">State</label>
+            <select id="flt_archive" class="ledger-filter-change">
+              <option value="active">Active Only</option>
+              <option value="archived">Archived Only</option>
+              <option value="all">All</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:8px; font-size:12px; color:var(--text-muted);" id="ledgerCountSummary"></div>
+
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th data-action="sort-ledger" data-field="date">Date <span id="sort_date"></span></th>
+                <th data-action="sort-ledger" data-field="title">Title &amp; Summary <span id="sort_title"></span></th>
+                <th data-action="sort-ledger" data-field="alq">ALQ <span id="sort_alq"></span></th>
+                <th data-action="sort-ledger" data-field="status">Status <span id="sort_status"></span></th>
+                <th data-action="sort-ledger" data-field="importance">Use <span id="sort_importance"></span></th>
+                <th>Gaps</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MONTHLY REVIEW -->
+    <section id="view-review" class="view-section">
+      <div class="review-layout">
+        <div class="card" style="padding:14px;">
+          <h2 class="card-title" style="margin-bottom:4px;">Select Entry to Enrich</h2>
+          <p class="card-subtitle" style="margin-bottom:10px;">Add metrics, leadership actions &amp; mission linkage</p>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+            <select id="rev_filterMode">
+              <option value="priority">Notable, Major &amp; Award/EPB Candidates</option>
+              <option value="gaps">Entries Missing Result or Evidence</option>
+              <option value="all">All Active Entries</option>
+            </select>
+            <input type="text" id="rev_search" placeholder="Filter entries..." />
+          </div>
+          <div class="selector-list" id="reviewSelectorList"></div>
+        </div>
+
+        <div class="card">
+          <div id="reviewEmptyPrompt" class="empty-state">Select an entry to add Monthly Review details and verified metrics.</div>
+          <form id="monthlyReviewForm" style="display:none;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="rev_entryTitle">Entry</h2>
+                <p class="card-subtitle" id="rev_entryMeta"></p>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-sm btn-secondary" data-action="edit-active-review">Edit Base</button>
+                <button type="submit" class="btn btn-sm btn-primary">Save Review</button>
+              </div>
+            </div>
+
+            <div id="rev_baseSummary" style="background:var(--surface-alt); border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:12px; font-size:12.5px;"></div>
+
+            <div class="form-grid">
+              <div class="col-6">
+                <label class="field-label" for="mr_problem">Problem or Constraint</label>
+                <textarea id="mr_problem" class="guardrail-watch" placeholder="What backlog, bottleneck, or constraint existed?"></textarea>
+              </div>
+              <div class="col-6">
+                <label class="field-label" for="mr_leadershipAction">Leadership Action</label>
+                <textarea id="mr_leadershipAction" class="guardrail-watch" placeholder="How did you lead, coordinate, train, or solve?"></textarea>
+              </div>
+              <div class="col-6">
+                <label class="field-label" for="mr_method">Method</label>
+                <textarea id="mr_method" class="guardrail-watch" placeholder="Process, checklist, schedule, or tool used..."></textarea>
+              </div>
+              <div class="col-6">
+                <label class="field-label" for="mr_measurableResult">Measurable Result</label>
+                <textarea id="mr_measurableResult" class="guardrail-watch" placeholder="Verified numbers only (e.g., 18 kits inspected; turnaround cut from 4d to 1d)..."></textarea>
+              </div>
+              <div class="col-6">
+                <label class="field-label" for="mr_supportedCapability">Supported Capability</label>
+                <input type="text" id="mr_supportedCapability" class="guardrail-watch" placeholder="e.g., Section readiness, shift coverage" />
+              </div>
+              <div class="col-6">
+                <label class="field-label" for="mr_missionLinkage">Mission Linkage</label>
+                <input type="text" id="mr_missionLinkage" class="guardrail-watch" placeholder="Factual connection to team/unit tasking" />
+              </div>
+              <div class="col-6">
+                <label class="field-label" for="mr_evidenceRetained">Evidence Retained (Generic)</label>
+                <input type="text" id="mr_evidenceRetained" class="guardrail-watch" placeholder="e.g., supervisor feedback, approved checklist" />
+              </div>
+              <div class="col-6">
+                <label class="field-label" for="mr_recommendedUse">Recommended Future Use</label>
+                <select id="mr_recommendedUse"></select>
+              </div>
+              <div class="col-12">
+                <label class="field-label" for="mr_missingMetric">Missing Metric or Follow-Up</label>
+                <input type="text" id="mr_missingMetric" class="guardrail-watch" placeholder="What number or reference still needs verification?" />
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Save Monthly Review</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUARTERLY EXPORT -->
+    <section id="view-export" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Transfer Summary for EPB/Award Review</h2>
+            <p class="card-subtitle">Share factual candidates &amp; verification gaps directly with your supervisor</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary" data-action="share-summary">Share / Send Summary</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-action="copy-summary">Copy Text</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-action="download-summary">Download .txt</button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="col-3">
+            <label class="field-label" for="exp_preset">Period Preset</label>
+            <select id="exp_preset">
+              <option value="all">All Dates</option>
+              <option value="cy27_q1">CY27 Q1 (Jan–Mar 2027)</option>
+              <option value="cy27_q2">CY27 Q2 (Apr–Jun 2027)</option>
+              <option value="cy27_q3">CY27 Q3 (Jul–Sep 2027)</option>
+              <option value="cy27_q4">CY27 Q4 (Oct–Dec 2027)</option>
+              <option value="cy27_full">Full CY27 (Jan–Dec 2027)</option>
+            </select>
+          </div>
+          <div class="col-3">
+            <label class="field-label" for="exp_from">From</label>
+            <input type="date" id="exp_from" class="export-filter-change" />
+          </div>
+          <div class="col-3">
+            <label class="field-label" for="exp_to">To</label>
+            <input type="date" id="exp_to" class="export-filter-change" />
+          </div>
+          <div class="col-3">
+            <label class="field-label" for="exp_filterUse">Potential Use</label>
+            <select id="exp_filterUse" class="export-filter-change"></select>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px;">
+          <button type="button" class="btn btn-sm btn-secondary" data-action="select-export-group" data-group="candidates">Select Candidates</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-action="select-export-group" data-group="all">Select All</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-action="select-export-group" data-group="none">Clear</button>
+          <span id="expSelectionCount" style="font-size:12px; color:var(--text-muted); margin-left:auto;"></span>
+        </div>
+
+        <div class="table-wrap" style="max-height:240px; overflow-y:auto; margin-bottom:14px;">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th style="width:40px;">Inc</th>
+                <th>Date</th>
+                <th>Title</th>
+                <th>ALQ</th>
+                <th>Importance</th>
+                <th>Gaps</th>
+              </tr>
+            </thead>
+            <tbody id="exportChecklistBody"></tbody>
+          </table>
+        </div>
+
+        <label class="field-label" for="exportPlainText">Plain-Text Preview</label>
+        <textarea id="exportPlainText" class="export-preview" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- BACKUP & CSV -->
+    <section id="view-backup" class="view-section">
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Backup, Share &amp; Restore</h2>
+              <p class="card-subtitle">Save weekly backups to your phone's Files app or export CSV</p>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <button type="button" class="btn btn-primary" data-action="share-backup">Save / Share JSON Backup</button>
+            <button type="button" class="btn btn-secondary" data-action="export-csv-all">Export All to CSV</button>
+          </div>
+          <p id="backupMetaDetails" style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px;"></p>
+
+          <div class="divider-title">Restore JSON Backup</div>
+          <div class="form-grid">
+            <div class="col-6">
+              <label class="field-label" for="imp_mode">Import Mode</label>
+              <select id="imp_mode">
+                <option value="merge">Merge (Safe update / add new)</option>
+                <option value="replace">Replace Entire Ledger</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="field-label" for="imp_file">Choose Backup (.json)</label>
+              <input type="file" id="imp_file" accept=".json,application/json" />
+            </div>
+          </div>
+
+          <div class="divider-title">Import CSV File</div>
+          <div class="form-grid">
+            <div class="col-12">
+              <label class="field-label" for="imp_csv_file">Choose Exported CSV (.csv)</label>
+              <input type="file" id="imp_csv_file" accept=".csv,text/csv" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Phone Install &amp; OPSEC Guide</h2>
+              <p class="card-subtitle">Quick reference for you and your troops</p>
+            </div>
+          </div>
+          <ul style="margin-top:0; padding-left:18px; font-size:13px;">
+            <li><strong>iPhone Install:</strong> Open in Safari &rarr; tap <strong>Share</strong> (&uarr;) &rarr; <strong>Add to Home Screen</strong>.</li>
+            <li><strong>Android Install:</strong> Open in Chrome &rarr; tap <strong>Menu (&vellip;)</strong> &rarr; <strong>Add to Home screen / Install app</strong>.</li>
+            <li><strong>Strict Data Rule:</strong> Keep all entries unclassified and generic. Never enter names/PII, CUI, medical/profile notes, or sensitive schedules/ops details.</li>
+          </ul>
+          <p id="storageStatsText" style="font-size:12px; color:var(--text-muted);"></p>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn btn-danger btn-sm" data-action="clear-all">Erase All Local Entries</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () {});
+      }
+
+      const STORAGE_KEY = "cy27_pwa_ledger_entries_v1";
+      const META_KEY = "cy27_pwa_ledger_meta_v1";
+
+      const WORK_TYPES = [
+        "Routine Sustainment", "Mission Execution", "Leadership",
+        "Resource Management", "Process Improvement",
+        "Professional Development", "Deployment Preparation"
+      ];
+      const ALQS = [
+        "Executing the Mission", "Leading People", "Managing Resources",
+        "Improving the Unit", "Not Yet Categorized"
+      ];
+      const STATUSES = ["Completed", "Ongoing", "Awaiting Decision", "Blocked"];
+      const IMPORTANCE_LEVELS = ["Routine", "Notable", "Major"];
+      const POTENTIAL_USES = [
+        "Productivity Record", "Quarterly Award", "Annual Award",
+        "EPB", "Deployment Decoration", "Not Yet Determined"
+      ];
+      const TAGS = [
+        "Staffing", "Readiness", "Training", "Qualifications", "Mentorship",
+        "Fleet", "Communications", "Inspections", "Prevention", "Scheduling",
+        "Funding", "Deployment", "Education", "Community Involvement", "Other"
+      ];
+      const EVIDENCE_SUGGESTIONS = [
+        "training tracker dated 3 Dec", "coordination email",
+        "meeting minutes", "approved checklist", "supervisor feedback"
+      ];
+      const SENSITIVE_TERMS_REGEX = /\b(ssn|social security|diagnosis|diagnoses|medical|treatment|patient|hipaa|profile paperwork|shaving profile|physical profile|clinic|hospital|doctor|appointment|classified|secret|top secret|ts\/sci|noforn|cui|dob|date of birth|home address)\b/i;
+
+      let entries = [];
+      let meta = { lastBackupAt: null };
+      let selectedQuickTags = new Set();
+      let ledgerSortField = "date";
+      let ledgerSortAsc = false;
+      let activeReviewId = null;
+      let selectedExportIds = new Set();
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function todayIso() {
+        const now = new Date();
+        return now.getFullYear() + "-" +
+          String(now.getMonth() + 1).padStart(2, "0") + "-" +
+          String(now.getDate()).padStart(2, "0");
+      }
+
+      function generateId() {
+        return "cy27_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.remove("show"); }, 2800);
+      }
+
+      function sanitizeEntryObject(item) {
+        return {
+          id: item.id || generateId(),
+          archived: Boolean(item.archived),
+          date: item.date || todayIso(),
+          workType: WORK_TYPES.indexOf(item.workType) !== -1 ? item.workType : WORK_TYPES[0],
+          alq: ALQS.indexOf(item.alq) !== -1 ? item.alq : "Not Yet Categorized",
+          title: String(item.title || "").trim(),
+          workCompleted: String(item.workCompleted || "").trim(),
+          output: String(item.output || "").trim(),
+          supportedOrg: String(item.supportedOrg || "").trim(),
+          evidence: String(item.evidence || "").trim(),
+          status: STATUSES.indexOf(item.status) !== -1 ? item.status : "Completed",
+          nextAction: String(item.nextAction || "").trim(),
+          suspenseDate: String(item.suspenseDate || ""),
+          importance: IMPORTANCE_LEVELS.indexOf(item.importance) !== -1 ? item.importance : "Routine",
+          potentialUse: POTENTIAL_USES.indexOf(item.potentialUse) !== -1 ? item.potentialUse : "Not Yet Determined",
+          tags: Array.isArray(item.tags) ? item.tags.filter(function (t) { return TAGS.indexOf(t) !== -1; }) : [],
+          review: Object.assign({
+            problem: "", leadershipAction: "", method: "", measurableResult: "",
+            supportedCapability: "", missionLinkage: "", evidenceRetained: "",
+            missingMetric: "", recommendedUse: ""
+          }, item.review || {}),
+          createdAt: item.createdAt || new Date().toISOString(),
+          updatedAt: item.updatedAt || new Date().toISOString()
+        };
+      }
+
+      function loadState() {
+        try {
+          const rawMeta = localStorage.getItem(META_KEY);
+          if (rawMeta) meta = Object.assign({ lastBackupAt: null }, JSON.parse(rawMeta));
+          const rawEntries = localStorage.getItem(STORAGE_KEY);
+          if (rawEntries) {
+            const parsed = JSON.parse(rawEntries);
+            if (Array.isArray(parsed)) entries = parsed.map(sanitizeEntryObject);
+          }
+        } catch (e) { entries = []; }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+          localStorage.setItem(META_KEY, JSON.stringify(meta));
+        } catch (e) {}
+        updateBackupBanner();
+        updateStorageStats();
+      }
+
+      function updateBackupBanner() {
+        const banner = document.getElementById("backupBanner");
+        const textEl = document.getElementById("backupBannerText");
+        const metaEl = document.getElementById("backupMetaDetails");
+
+        if (!meta.lastBackupAt) {
+          banner.className = "banner banner-backup-due";
+          textEl.innerHTML = "<strong>Weekly Backup Reminder:</strong> Tap <strong>Save Weekly Backup</strong> once a week so phone resets never erase your CY27 ledger.";
+          if (metaEl) metaEl.textContent = "Last Backup: Never saved.";
+          return;
+        }
+        const lastDate = new Date(meta.lastBackupAt);
+        const diffDays = Math.floor((Date.now() - lastDate.getTime()) / (1000 * 60 * 60 * 24));
+        const formatted = lastDate.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        if (metaEl) metaEl.textContent = "Last Backup: " + formatted + " (" + (diffDays === 0 ? "today" : diffDays + " day(s) ago") + ").";
+
+        if (diffDays >= 7) {
+          banner.className = "banner banner-backup-due";
+          textEl.innerHTML = "<strong>Weekly Backup Overdue (" + diffDays + "d ago):</strong> Save a fresh JSON backup to your phone's Files app.";
+        } else {
+          banner.className = "banner banner-backup-ok";
+          textEl.innerHTML = "<strong>Weekly Backup Current:</strong> Saved " + (diffDays === 0 ? "today" : diffDays + "d ago") + " (" + escapeHtml(formatted) + ").";
+        }
+      }
+
+      function updateStorageStats() {
+        const el = document.getElementById("storageStatsText");
+        if (!el) return;
+        const activeCount = entries.filter(function (e) { return !e.archived; }).length;
+        const archivedCount = entries.filter(function (e) { return e.archived; }).length;
+        el.textContent = "Stored privately on this device: " + activeCount + " active, " + archivedCount + " archived.";
+      }
+
+      function scanFormGuardrails() {
+        const nodes = document.querySelectorAll(".guardrail-watch");
+        let matched = null;
+        for (let i = 0; i < nodes.length; i++) {
+          const val = nodes[i].value;
+          if (val) {
+            const m = val.match(SENSITIVE_TERMS_REGEX);
+            if (m) { matched = m[0]; break; }
+          }
+        }
+        const alertBox = document.getElementById("guardrailAlert");
+        const alertText = document.getElementById("guardrailText");
+        if (matched) {
+          alertBox.style.display = "flex";
+          alertText.textContent = 'OPSEC / Privacy Check: Detected "' + matched + '". Remove any medical/PHI details, appointments, profiles, PII, CUI, or sensitive operational details.';
+        } else {
+          alertBox.style.display = "none";
+        }
+      }
+
+      function getEntryGaps(entry) {
+        const gaps = [];
+        const rev = entry.review || {};
+        const hasEvidence = Boolean((entry.evidence && entry.evidence.trim()) || (rev.evidenceRetained && rev.evidenceRetained.trim()));
+        const hasMetric = Boolean(rev.measurableResult && rev.measurableResult.trim());
+        const isHighVis = entry.importance !== "Routine" || ["Quarterly Award", "Annual Award", "EPB", "Deployment Decoration"].indexOf(entry.potentialUse) !== -1;
+
+        if (!hasEvidence) gaps.push("Missing generic evidence ref");
+        if (!hasMetric && isHighVis) gaps.push("Missing measurable result");
+        if (!entry.output || !entry.output.trim()) gaps.push("Missing output/deliverable");
+        if (entry.alq === "Not Yet Categorized") gaps.push("ALQ uncategorized");
+        if (entry.potentialUse === "Not Yet Determined" && entry.importance !== "Routine") gaps.push("Potential use undetermined");
+        if (entry.status !== "Completed") gaps.push("Status: " + entry.status);
+        if (rev.missingMetric && rev.missingMetric.trim()) gaps.push("Follow-up: " + rev.missingMetric.trim());
+        return gaps;
+      }
+
+      function needsEvidenceOrMetric(entry) {
+        const rev = entry.review || {};
+        const hasEvidence = Boolean((entry.evidence && entry.evidence.trim()) || (rev.evidenceRetained && rev.evidenceRetained.trim()));
+        const hasMetric = Boolean(rev.measurableResult && rev.measurableResult.trim());
+        const isSignificant = entry.importance !== "Routine" || ["Quarterly Award", "Annual Award", "EPB", "Deployment Decoration"].indexOf(entry.potentialUse) !== -1;
+        return !hasEvidence || (isSignificant && !hasMetric) || Boolean(rev.missingMetric && rev.missingMetric.trim());
+      }
+
+      function isTopCandidate(entry) {
+        if (entry.archived) return false;
+        if (entry.importance === "Major" || entry.importance === "Notable") return true;
+        return ["Quarterly Award", "Annual Award", "EPB", "Deployment Decoration"].indexOf(entry.potentialUse) !== -1;
+      }
+
+      function scoreCandidate(entry) {
+        let score = 0;
+        if (entry.importance === "Major") score += 40;
+        else if (entry.importance === "Notable") score += 25;
+        if (["Quarterly Award", "Annual Award", "EPB", "Deployment Decoration"].indexOf(entry.potentialUse) !== -1) score += 20;
+        if (entry.status === "Completed") score += 10;
+        const rev = entry.review || {};
+        if (rev.measurableResult && rev.measurableResult.trim()) score += 15;
+        if ((entry.evidence && entry.evidence.trim()) || (rev.evidenceRetained && rev.evidenceRetained.trim())) score += 10;
+        return score;
+      }
+
+      function importanceBadgeHtml(imp) {
+        const cls = imp === "Major" ? "badge-major" : imp === "Notable" ? "badge-notable" : "badge-routine";
+        return '<span class="badge ' + cls + '">' + escapeHtml(imp) + '</span>';
+      }
+
+      function statusBadgeHtml(st) {
+        const map = { "Completed": "badge-completed", "Ongoing": "badge-ongoing", "Awaiting Decision": "badge-awaiting", "Blocked": "badge-blocked" };
+        return '<span class="badge ' + (map[st] || "") + '">' + escapeHtml(st) + '</span>';
+      }
+
+      function populateSelect(id, options, includeAllLabel) {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        sel.innerHTML = "";
+        if (includeAllLabel !== null && includeAllLabel !== undefined) {
+          const optAll = document.createElement("option");
+          optAll.value = ""; optAll.textContent = includeAllLabel;
+          sel.appendChild(optAll);
+        }
+        options.forEach(function (val) {
+          const opt = document.createElement("option");
+          opt.value = val; opt.textContent = val;
+          sel.appendChild(opt);
+        });
+      }
+
+      function renderQuickTagPills() {
+        document.getElementById("ql_tagsContainer").innerHTML = TAGS.map(function (tag) {
+          const sel = selectedQuickTags.has(tag) ? " selected" : "";
+          return '<button type="button" class="tag-pill' + sel + '" data-action="toggle-tag" data-tag="' + escapeHtml(tag) + '">' + escapeHtml(tag) + '</button>';
+        }).join("");
+      }
+
+      function initControls() {
+        populateSelect("ql_workType", WORK_TYPES);
+        populateSelect("ql_alq", ALQS);
+        populateSelect("ql_status", STATUSES);
+        populateSelect("ql_importance", IMPORTANCE_LEVELS);
+        populateSelect("ql_potentialUse", POTENTIAL_USES);
+        populateSelect("mr_recommendedUse", [""].concat(POTENTIAL_USES));
+        document.getElementById("mr_recommendedUse").options[0].textContent = "— Select Recommended Use —";
+
+        populateSelect("flt_alq", ALQS, "All ALQs");
+        populateSelect("flt_workType", WORK_TYPES, "All Work Types");
+        populateSelect("flt_status", STATUSES, "All Statuses");
+        populateSelect("flt_importance", IMPORTANCE_LEVELS, "All Importance");
+        populateSelect("flt_potentialUse", POTENTIAL_USES, "All Uses");
+        populateSelect("flt_tag", TAGS, "All Tags");
+        populateSelect("exp_filterUse", POTENTIAL_USES, "All Uses");
+
+        document.getElementById("evidenceChipContainer").innerHTML = EVIDENCE_SUGGESTIONS.map(function (label) {
+          return '<button type="button" class="quick-chip" data-action="evidence-chip" data-value="' + escapeHtml(label) + '">+ ' + escapeHtml(label) + '</button>';
+        }).join("");
+
+        resetQuickLogForm();
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll(".nav-tab").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-target") === tabName);
+        });
+        document.querySelectorAll(".view-section").forEach(function (sec) {
+          sec.classList.toggle("active", sec.id === "view-" + tabName);
+        });
+        window.scrollTo(0, 0);
+        if (tabName === "dashboard") renderDashboard();
+        if (tabName === "ledger") renderLedger();
+        if (tabName === "review") { renderReviewSelector(); renderReviewDetail(); }
+        if (tabName === "export") refreshExportCandidates(false);
+        if (tabName === "backup") { updateBackupBanner(); updateStorageStats(); }
+      }
+
+      function resetQuickLogForm() {
+        document.getElementById("ql_id").value = "";
+        document.getElementById("ql_date").value = todayIso();
+        document.getElementById("ql_workType").value = "Routine Sustainment";
+        document.getElementById("ql_alq").value = "Executing the Mission";
+        document.getElementById("ql_importance").value = "Routine";
+        document.getElementById("ql_potentialUse").value = "Productivity Record";
+        document.getElementById("ql_title").value = "";
+        document.getElementById("ql_workCompleted").value = "";
+        document.getElementById("ql_output").value = "";
+        document.getElementById("ql_supportedOrg").value = "";
+        document.getElementById("ql_evidence").value = "";
+        document.getElementById("ql_status").value = "Completed";
+        document.getElementById("ql_nextAction").value = "";
+        document.getElementById("ql_suspenseDate").value = "";
+        selectedQuickTags.clear();
+        renderQuickTagPills();
+        document.getElementById("quickLogHeading").textContent = "Quick Log (<60s)";
+        document.getElementById("qlSaveBtn").textContent = "Save Entry";
+        scanFormGuardrails();
+      }
+
+      function collectAndUpsertQuickLog() {
+        const form = document.getElementById("quickLogForm");
+        if (!form.reportValidity()) return null;
+
+        const existingId = document.getElementById("ql_id").value;
+        const nowIso = new Date().toISOString();
+        let record = existingId ? entries.find(function (e) { return e.id === existingId; }) : null;
+
+        const baseFields = {
+          date: document.getElementById("ql_date").value,
+          workType: document.getElementById("ql_workType").value,
+          alq: document.getElementById("ql_alq").value,
+          importance: document.getElementById("ql_importance").value,
+          potentialUse: document.getElementById("ql_potentialUse").value,
+          title: document.getElementById("ql_title").value.trim(),
+          workCompleted: document.getElementById("ql_workCompleted").value.trim(),
+          output: document.getElementById("ql_output").value.trim(),
+          supportedOrg: document.getElementById("ql_supportedOrg").value.trim(),
+          evidence: document.getElementById("ql_evidence").value.trim(),
+          status: document.getElementById("ql_status").value,
+          nextAction: document.getElementById("ql_nextAction").value.trim(),
+          suspenseDate: document.getElementById("ql_suspenseDate").value,
+          tags: Array.from(selectedQuickTags),
+          updatedAt: nowIso
+        };
+
+        if (!record) {
+          record = Object.assign({
+            id: generateId(), archived: false,
+            review: {
+              problem: "", leadershipAction: "", method: "", measurableResult: "",
+              supportedCapability: "", missionLinkage: "", evidenceRetained: "",
+              missingMetric: "", recommendedUse: ""
+            },
+            createdAt: nowIso
+          }, baseFields);
+          entries.unshift(record);
+        } else {
+          Object.assign(record, baseFields);
+        }
+        saveState();
+        return record;
+      }
+
+      function loadEntryIntoQuickLog(id) {
+        const e = entries.find(function (item) { return item.id === id; });
+        if (!e) return;
+        document.getElementById("ql_id").value = e.id;
+        document.getElementById("ql_date").value = e.date || todayIso();
+        document.getElementById("ql_workType").value = e.workType || WORK_TYPES[0];
+        document.getElementById("ql_alq").value = e.alq || ALQS[0];
+        document.getElementById("ql_importance").value = e.importance || IMPORTANCE_LEVELS[0];
+        document.getElementById("ql_potentialUse").value = e.potentialUse || POTENTIAL_USES[0];
+        document.getElementById("ql_title").value = e.title || "";
+        document.getElementById("ql_workCompleted").value = e.workCompleted || "";
+        document.getElementById("ql_output").value = e.output || "";
+        document.getElementById("ql_supportedOrg").value = e.supportedOrg || "";
+        document.getElementById("ql_evidence").value = e.evidence || "";
+        document.getElementById("ql_status").value = e.status || STATUSES[0];
+        document.getElementById("ql_nextAction").value = e.nextAction || "";
+        document.getElementById("ql_suspenseDate").value = e.suspenseDate || "";
+        selectedQuickTags = new Set(Array.isArray(e.tags) ? e.tags : []);
+        renderQuickTagPills();
+        document.getElementById("quickLogHeading").textContent = "Edit Entry";
+        document.getElementById("qlSaveBtn").textContent = "Update Entry";
+        switchTab("quicklog");
+        scanFormGuardrails();
+      }
+
+      function isDateInCurrentWeek(dateStr) {
+        if (!dateStr) return false;
+        const p = dateStr.split("-").map(Number);
+        if (p.length !== 3) return false;
+        const d = new Date(p[0], p[1] - 1, p[2]);
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const dayOfWeek = (today.getDay() + 6) % 7;
+        const start = new Date(today); start.setDate(today.getDate() - dayOfWeek);
+        const end = new Date(start); end.setDate(start.getDate() + 6);
+        return d >= start && d <= end;
+      }
+
+      function isDateInCurrentMonth(dateStr) {
+        if (!dateStr) return false;
+        const now = new Date();
+        const ym = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+        return dateStr.indexOf(ym) === 0;
+      }
+
+      function renderDashboard() {
+        const active = entries.filter(function (e) { return !e.archived; });
+        const completedWeek = active.filter(function (e) { return e.status === "Completed" && isDateInCurrentWeek(e.date); }).length;
+        const completedMonth = active.filter(function (e) { return e.status === "Completed" && isDateInCurrentMonth(e.date); }).length;
+        const openItems = active.filter(function (e) {
+          return e.status !== "Completed" || (e.nextAction && e.nextAction.trim() !== "") || (e.suspenseDate && e.suspenseDate.trim() !== "");
+        });
+        const gapItems = active.filter(needsEvidenceOrMetric);
+        const candidates = active.filter(isTopCandidate).sort(function (a, b) { return scoreCandidate(b) - scoreCandidate(a); });
+
+        document.getElementById("dashboardKpis").innerHTML =
+          '<div class="kpi-card"><div class="kpi-label">This Week</div><div class="kpi-value">' + completedWeek + '</div><div class="kpi-sub">Completed</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">This Month</div><div class="kpi-value">' + completedMonth + '</div><div class="kpi-sub">' + active.length + ' total active</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Open / Suspense</div><div class="kpi-value">' + openItems.length + '</div><div class="kpi-sub">Pending action</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Needs Metric/Ref</div><div class="kpi-value">' + gapItems.length + '</div><div class="kpi-sub">' + candidates.length + ' candidates</div></div>';
+
+        const openListEl = document.getElementById("dashOpenList");
+        if (openItems.length === 0) {
+          openListEl.innerHTML = '<li class="empty-state">No open actions or pending suspenses.</li>';
+        } else {
+          const today = todayIso();
+          openListEl.innerHTML = openItems.slice().sort(function (a, b) {
+            return (a.suspenseDate || "9999-12-31").localeCompare(b.suspenseDate || "9999-12-31");
+          }).slice(0, 5).map(function (e) {
+            const overdue = e.suspenseDate && e.suspenseDate < today && e.status !== "Completed";
+            return '<li class="compact-item"><div><div style="font-weight:600;">' + escapeHtml(e.title) + '</div>' +
+              '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">' + statusBadgeHtml(e.status) +
+              (e.suspenseDate ? ' <span style="color:' + (overdue ? "var(--danger)" : "var(--text-muted)") + ';">Due: ' + escapeHtml(e.suspenseDate) + '</span>' : '') + '</div>' +
+              (e.nextAction ? '<div style="font-size:12px; margin-top:2px;">Next: ' + escapeHtml(e.nextAction) + '</div>' : '') +
+              '</div><button type="button" class="btn btn-sm btn-secondary" data-action="edit-entry" data-id="' + escapeHtml(e.id) + '">Update</button></li>';
+          }).join("");
+        }
+
+        const candEl = document.getElementById("dashCandidatesList");
+        if (candidates.length === 0) {
+          candEl.innerHTML = '<li class="empty-state">Tap "+ Quick Log" above to record your first accomplishment.</li>';
+        } else {
+          candEl.innerHTML = candidates.slice(0, 5).map(function (e) {
+            const gaps = getEntryGaps(e);
+            const rev = e.review || {};
+            return '<li class="compact-item"><div><div style="font-weight:600;">' + escapeHtml(e.title) + '</div>' +
+              '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">' + importanceBadgeHtml(e.importance) + ' <span class="badge">' + escapeHtml(e.potentialUse) + '</span></div>' +
+              (rev.measurableResult ? '<div style="font-size:12px; color:var(--success); margin-top:2px;">Result: ' + escapeHtml(rev.measurableResult) + '</div>' : '') +
+              (gaps.length ? '<div style="font-size:11.5px; color:var(--warn); margin-top:2px;">Verify: ' + escapeHtml(gaps.join(" | ")) + '</div>' : '') +
+              '</div><button type="button" class="btn btn-sm btn-secondary" data-action="review-entry" data-id="' + escapeHtml(e.id) + '">Review</button></li>';
+          }).join("");
+        }
+
+        const totalActive = Math.max(active.length, 1);
+        document.getElementById("dashAlqBars").innerHTML = ALQS.map(function (alq) {
+          const count = active.filter(function (e) { return e.alq === alq; }).length;
+          const pct = active.length ? Math.round((count / totalActive) * 100) : 0;
+          return '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(alq) + '</span><strong>' + count + ' (' + pct + '%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div></div>';
+        }).join("");
+
+        document.getElementById("dashImportanceBars").innerHTML = IMPORTANCE_LEVELS.map(function (imp) {
+          const count = active.filter(function (e) { return e.importance === imp; }).length;
+          const pct = active.length ? Math.round((count / totalActive) * 100) : 0;
+          return '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(imp) + '</span><strong>' + count + ' (' + pct + '%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div></div>';
+        }).join("");
+
+        const gapsEl = document.getElementById("dashGapsList");
+        if (gapItems.length === 0) {
+          gapsEl.innerHTML = '<li class="empty-state">' + (active.length === 0 ? 'No entries logged yet.' : 'All active entries have evidence references and metrics recorded.') + '</li>';
+        } else {
+          gapsEl.innerHTML = gapItems.slice().sort(function (a, b) { return scoreCandidate(b) - scoreCandidate(a); }).slice(0, 6).map(function (e) {
+            const gaps = getEntryGaps(e);
+            return '<li class="compact-item"><div><div style="font-weight:600;">' + escapeHtml(e.title) + '</div>' +
+              '<div style="margin-top:3px;">' + gaps.map(function (g) { return '<span class="badge badge-gap" style="margin:0 4px 4px 0;">' + escapeHtml(g) + '</span>'; }).join("") + '</div></div>' +
+              '<button type="button" class="btn btn-sm btn-secondary" data-action="review-entry" data-id="' + escapeHtml(e.id) + '">Fix</button></li>';
+          }).join("");
+        }
+      }
+
+      function getFilteredLedgerEntries() {
+        const q = document.getElementById("flt_search").value.trim().toLowerCase();
+        const from = document.getElementById("flt_dateFrom").value;
+        const to = document.getElementById("flt_dateTo").value;
+        const alq = document.getElementById("flt_alq").value;
+        const wt = document.getElementById("flt_workType").value;
+        const st = document.getElementById("flt_status").value;
+        const imp = document.getElementById("flt_importance").value;
+        const pu = document.getElementById("flt_potentialUse").value;
+        const tag = document.getElementById("flt_tag").value;
+        const arch = document.getElementById("flt_archive").value;
+
+        return entries.filter(function (e) {
+          if (arch === "active" && e.archived) return false;
+          if (arch === "archived" && !e.archived) return false;
+          if (from && e.date < from) return false;
+          if (to && e.date > to) return false;
+          if (alq && e.alq !== alq) return false;
+          if (wt && e.workType !== wt) return false;
+          if (st && e.status !== st) return false;
+          if (imp && e.importance !== imp) return false;
+          if (pu && e.potentialUse !== pu) return false;
+          if (tag && (!Array.isArray(e.tags) || e.tags.indexOf(tag) === -1)) return false;
+          if (q) {
+            const rev = e.review || {};
+            const hay = [e.title, e.workCompleted, e.output, e.supportedOrg, e.evidence, e.alq, e.workType, (e.tags || []).join(" "), rev.measurableResult].join(" ").toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderLedger() {
+        const filtered = getFilteredLedgerEntries();
+        const impRank = { "Major": 3, "Notable": 2, "Routine": 1 };
+        filtered.sort(function (a, b) {
+          let cmp = ledgerSortField === "importance" ? (impRank[a.importance] || 0) - (impRank[b.importance] || 0) : String(a[ledgerSortField] || "").localeCompare(String(b[ledgerSortField] || ""));
+          return ledgerSortAsc ? cmp : -cmp;
+        });
+
+        document.getElementById("ledgerCountSummary").textContent = "Showing " + filtered.length + " of " + entries.length + " entries.";
+        const tbody = document.getElementById("ledgerTableBody");
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No entries match filters.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered.map(function (e) {
+          const gaps = getEntryGaps(e);
+          const rev = e.review || {};
+          return '<tr class="' + (e.archived ? "archived-row" : "") + '">' +
+            '<td style="white-space:nowrap; font-weight:600;">' + escapeHtml(e.date) + '</td>' +
+            '<td style="min-width:200px;"><div style="font-weight:600;">' + escapeHtml(e.title) + '</div><div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(e.workCompleted) + '</div>' +
+            (rev.measurableResult ? '<div style="font-size:12px; color:var(--success); margin-top:2px;"><strong>Result:</strong> ' + escapeHtml(rev.measurableResult) + '</div>' : '') + '</td>' +
+            '<td>' + escapeHtml(e.alq) + '</td>' +
+            '<td>' + statusBadgeHtml(e.status) + '</td>' +
+            '<td>' + importanceBadgeHtml(e.importance) + '<div style="font-size:11.5px; margin-top:2px;">' + escapeHtml(e.potentialUse) + '</div></td>' +
+            '<td style="font-size:11.5px; color:' + (gaps.length ? "var(--warn)" : "var(--success)") + ';">' + (gaps.length ? gaps.length + " item(s)" : "Complete") + '</td>' +
+            '<td><div class="row-actions">' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-action="edit-entry" data-id="' + escapeHtml(e.id) + '">Edit</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-action="review-entry" data-id="' + escapeHtml(e.id) + '">Review</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-action="duplicate-entry" data-id="' + escapeHtml(e.id) + '">Copy</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-action="archive-entry" data-id="' + escapeHtml(e.id) + '">' + (e.archived ? "Restore" : "Archive") + '</button>' +
+            '<button type="button" class="btn btn-sm btn-danger" data-action="delete-entry" data-id="' + escapeHtml(e.id) + '">Del</button>' +
+            '</div></td></tr>';
+        }).join("");
+      }
+
+      function resetLedgerFilters() {
+        ["flt_search", "flt_dateFrom", "flt_dateTo", "flt_alq", "flt_workType", "flt_status", "flt_importance", "flt_potentialUse", "flt_tag"].forEach(function (id) { document.getElementById(id).value = ""; });
+        document.getElementById("flt_archive").value = "active";
+        renderLedger();
+      }
+
+      function renderReviewSelector() {
+        const mode = document.getElementById("rev_filterMode").value;
+        const q = document.getElementById("rev_search").value.trim().toLowerCase();
+        let list = entries.filter(function (e) { return !e.archived; });
+        if (mode === "priority") list = list.filter(isTopCandidate);
+        else if (mode === "gaps") list = list.filter(needsEvidenceOrMetric);
+        if (q) list = list.filter(function (e) { return (e.title + " " + e.workCompleted).toLowerCase().indexOf(q) !== -1; });
+        list.sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+        const wrap = document.getElementById("reviewSelectorList");
+        if (list.length === 0) {
+          wrap.innerHTML = '<div class="empty-state">No entries match filter.</div>';
+          return;
+        }
+        if (!activeReviewId || !entries.some(function (e) { return e.id === activeReviewId && !e.archived; })) activeReviewId = list[0].id;
+        wrap.innerHTML = list.map(function (e) {
+          const gaps = getEntryGaps(e);
+          return '<div class="selector-item ' + (e.id === activeReviewId ? "active" : "") + '" data-action="select-review" data-id="' + escapeHtml(e.id) + '">' +
+            '<div style="font-weight:600; font-size:13px;">' + escapeHtml(e.title) + '</div>' +
+            '<div style="font-size:11.5px; color:var(--text-muted);">' + escapeHtml(e.date) + ' &bull; ' + escapeHtml(e.importance) + '</div>' +
+            '<div style="font-size:11px; color:' + (gaps.length ? "var(--warn)" : "var(--success)") + ';">' + (gaps.length ? gaps.length + " gap(s)" : "Complete") + '</div></div>';
+        }).join("");
+      }
+
+      function renderReviewDetail() {
+        const emptyPrompt = document.getElementById("reviewEmptyPrompt");
+        const form = document.getElementById("monthlyReviewForm");
+        const item = entries.find(function (e) { return e.id === activeReviewId && !e.archived; });
+        if (!item) { emptyPrompt.style.display = "block"; form.style.display = "none"; return; }
+        emptyPrompt.style.display = "none"; form.style.display = "block";
+
+        document.getElementById("rev_entryTitle").textContent = item.title;
+        document.getElementById("rev_entryMeta").textContent = item.date + " • " + item.alq + " • " + item.importance;
+        const gaps = getEntryGaps(item);
+        document.getElementById("rev_baseSummary").innerHTML =
+          '<div><strong>Work:</strong> ' + escapeHtml(item.workCompleted) + '</div>' +
+          '<div style="margin-top:4px;"><strong>Gaps:</strong> ' + (gaps.length ? '<span style="color:var(--warn);">' + escapeHtml(gaps.join(" | ")) + '</span>' : '<span style="color:var(--success);">None</span>') + '</div>';
+
+        const rev = item.review || {};
+        document.getElementById("mr_problem").value = rev.problem || "";
+        document.getElementById("mr_leadershipAction").value = rev.leadershipAction || "";
+        document.getElementById("mr_method").value = rev.method || "";
+        document.getElementById("mr_measurableResult").value = rev.measurableResult || "";
+        document.getElementById("mr_supportedCapability").value = rev.supportedCapability || "";
+        document.getElementById("mr_missionLinkage").value = rev.missionLinkage || "";
+        document.getElementById("mr_evidenceRetained").value = rev.evidenceRetained || "";
+        document.getElementById("mr_missingMetric").value = rev.missingMetric || "";
+        document.getElementById("mr_recommendedUse").value = rev.recommendedUse || "";
+      }
+
+      function getMatchingExportPool() {
+        const from = document.getElementById("exp_from").value;
+        const to = document.getElementById("exp_to").value;
+        const pu = document.getElementById("exp_filterUse").value;
+        return entries
+          .filter(function (e) { return !e.archived; })
+          .filter(function (e) { return (!from || e.date >= from) && (!to || e.date <= to); })
+          .filter(function (e) { return !pu || e.potentialUse === pu || (e.review && e.review.recommendedUse === pu); })
+          .sort(function (a, b) { return a.date.localeCompare(b.date); });
+      }
+
+      function refreshExportCandidates(autoSelectDefaults) {
+        const pool = getMatchingExportPool();
+        if (autoSelectDefaults || selectedExportIds.size === 0) {
+          selectedExportIds.clear();
+          pool.forEach(function (e) { if (isTopCandidate(e)) selectedExportIds.add(e.id); });
+          if (selectedExportIds.size === 0) pool.forEach(function (e) { selectedExportIds.add(e.id); });
+        }
+        renderExportChecklist(pool);
+        generateTransferSummaryText(pool);
+      }
+
+      function renderExportChecklist(pool) {
+        const tbody = document.getElementById("exportChecklistBody");
+        const selectedCount = pool.filter(function (e) { return selectedExportIds.has(e.id); }).length;
+        document.getElementById("expSelectionCount").textContent = selectedCount + "/" + pool.length + " selected";
+        if (pool.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No entries in range.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = pool.map(function (e) {
+          const checked = selectedExportIds.has(e.id) ? "checked" : "";
+          const gaps = getEntryGaps(e);
+          return '<tr><td><input type="checkbox" class="export-row-check" data-id="' + escapeHtml(e.id) + '" ' + checked + ' /></td>' +
+            '<td style="white-space:nowrap;">' + escapeHtml(e.date) + '</td>' +
+            '<td style="font-weight:600;">' + escapeHtml(e.title) + '</td>' +
+            '<td>' + escapeHtml(e.alq) + '</td>' +
+            '<td>' + importanceBadgeHtml(e.importance) + '</td>' +
+            '<td style="font-size:11.5px; color:' + (gaps.length ? "var(--warn)" : "var(--success)") + ';">' + (gaps.length ? escapeHtml(gaps.join("; ")) : "None") + '</td></tr>';
+        }).join("");
+      }
+
+      function generateTransferSummaryText(pool) {
+        const selected = pool.filter(function (e) { return selectedExportIds.has(e.id); });
+        const fromInput = document.getElementById("exp_from").value;
+        const toInput = document.getElementById("exp_to").value;
+        let periodLabel = (fromInput || toInput) ? ((fromInput || "Start") + " to " + (toInput || "Present")) : (selected.length ? selected[0].date + " to " + selected[selected.length - 1].date : "All Dates");
+
+        const lines = [
+          "TRANSFER SUMMARY FOR EPB/AWARD REVIEW",
+          "================================================",
+          "Generated: " + todayIso() + " | Range: " + periodLabel,
+          "Entries: " + selected.length + " (Factual candidates & verification gaps)",
+          "================================================", ""
+        ];
+
+        if (!selected.length) {
+          lines.push("No entries selected.");
+          document.getElementById("exportPlainText").value = lines.join("\n");
+          return;
+        }
+
+        selected.forEach(function (e, idx) {
+          const rev = e.review || {};
+          const gaps = getEntryGaps(e);
+          const actionParts = [e.workCompleted, rev.problem ? "Constraint: " + rev.problem : "", rev.leadershipAction ? "Leadership: " + rev.leadershipAction : "", rev.method ? "Method: " + rev.method : ""].filter(Boolean);
+          const outputParts = [e.output, e.supportedOrg ? "Supported: " + e.supportedOrg : "", rev.supportedCapability ? "Capability: " + rev.supportedCapability : "", rev.missionLinkage ? "Linkage: " + rev.missionLinkage : ""].filter(Boolean);
+          const evParts = [e.evidence, rev.evidenceRetained].filter(Boolean);
+
+          lines.push("[" + (idx + 1) + "] " + e.title + " (" + e.importance + " | " + e.workType + ")");
+          lines.push("- Date range:         " + e.date + " [Window: " + periodLabel + "]");
+          lines.push("- Action:             " + actionParts.join(" | "));
+          lines.push("- Output:             " + (outputParts.length ? outputParts.join(" | ") : "[GAP: Specify deliverable]"));
+          lines.push("- Metric:             " + (rev.measurableResult || "[GAP: Verify measurable result]"));
+          lines.push("- Evidence reference: " + (evParts.length ? evParts.join("; ") : "[GAP: Add generic evidence reference]"));
+          lines.push("- ALQ:                " + e.alq);
+          lines.push("- Potential use:      " + e.potentialUse);
+          lines.push("- Missing details:    " + (gaps.length ? gaps.join("; ") : "None flagged"));
+          lines.push("------------------------------------------------");
+        });
+        document.getElementById("exportPlainText").value = lines.join("\n");
+      }
+
+      function downloadBlob(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      async function shareOrDownloadBackup() {
+        meta.lastBackupAt = new Date().toISOString();
+        saveState();
+        const jsonStr = JSON.stringify({ app: "CY27 Productivity Ledger", schemaVersion: 3, savedAt: meta.lastBackupAt, entries: entries }, null, 2);
+        const filename = "CY27_Ledger_Backup_" + todayIso() + ".json";
+        try {
+          const file = new File([jsonStr], filename, { type: "application/json" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: "CY27 Ledger Backup" });
+            showToast("Backup shared / saved.");
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+        downloadBlob(jsonStr, filename, "application/json;charset=utf-8");
+        showToast("Backup downloaded.");
+      }
+
+      async function shareSummaryText() {
+        const txt = document.getElementById("exportPlainText").value;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "Transfer Summary for EPB/Award Review", text: txt });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { showToast("Summary copied to clipboard."); });
+        }
+      }
+
+      function csvCell(val) {
+        const s = val === null || val === undefined ? "" : String(val);
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }
+
+      function exportCsv(filteredOnly) {
+        const source = filteredOnly ? getFilteredLedgerEntries() : entries;
+        const headers = [
+          "ID", "Date", "Archived", "Work Type", "Primary ALQ", "Title", "Work Completed",
+          "Output or Deliverable", "Supported Organization/Customer", "Evidence Reference",
+          "Status", "Next Action", "Suspense Date", "Importance", "Potential Use", "Tags",
+          "Review: Problem or Constraint", "Review: Leadership Action", "Review: Method",
+          "Review: Measurable Result", "Review: Supported Capability", "Review: Mission Linkage",
+          "Review: Evidence Retained", "Review: Missing Metric or Follow-Up", "Review: Recommended Future Use"
+        ];
+        const rows = [headers.map(csvCell).join(",")];
+        source.forEach(function (e) {
+          const r = e.review || {};
+          rows.push([
+            e.id, e.date, e.archived ? "Yes" : "No", e.workType, e.alq, e.title, e.workCompleted,
+            e.output, e.supportedOrg, e.evidence, e.status, e.nextAction, e.suspenseDate,
+            e.importance, e.potentialUse, (e.tags || []).join("; "),
+            r.problem, r.leadershipAction, r.method, r.measurableResult,
+            r.supportedCapability, r.missionLinkage, r.evidenceRetained, r.missingMetric, r.recommendedUse
+          ].map(csvCell).join(","));
+        });
+        downloadBlob("\uFEFF" + rows.join("\r\n"), "CY27_Ledger_" + todayIso() + ".csv", "text/csv;charset=utf-8");
+        showToast("CSV exported.");
+      }
+
+      function parseCsvRows(text) {
+        const clean = text.replace(/^\uFEFF/, "");
+        const rows = []; let row = []; let field = ""; let inQuotes = false;
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i]; const next = clean[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') { field += '"'; i++; }
+            else if (ch === '"') inQuotes = false;
+            else field += ch;
+          } else {
+            if (ch === '"') inQuotes = true;
+            else if (ch === ",") { row.push(field); field = ""; }
+            else if (ch === "\r" && next === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
+            else if (ch === "\n" || ch === "\r") { row.push(field); rows.push(row); row = []; field = ""; }
+            else field += ch;
+          }
+        }
+        if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+        return rows;
+      }
+
+      function bindEvents() {
+        document.addEventListener("click", function (e) {
+          const target = e.target.closest("[data-action]");
+          if (!target) return;
+          const act = target.getAttribute("data-action");
+          const id = target.getAttribute("data-id");
+
+          if (act === "go-tab") switchTab(target.getAttribute("data-target"));
+          else if (act === "new-quicklog") { resetQuickLogForm(); switchTab("quicklog"); }
+          else if (act === "share-backup") shareOrDownloadBackup();
+          else if (act === "share-summary") shareSummaryText();
+          else if (act === "reset-quicklog") resetQuickLogForm();
+          else if (act === "save-another") {
+            if (collectAndUpsertQuickLog()) { showToast("Saved. Log next entry."); resetQuickLogForm(); }
+          }
+          else if (act === "save-and-review") {
+            const s = collectAndUpsertQuickLog();
+            if (s) { activeReviewId = s.id; resetQuickLogForm(); document.getElementById("rev_filterMode").value = "all"; switchTab("review"); }
+          }
+          else if (act === "evidence-chip") {
+            const inp = document.getElementById("ql_evidence");
+            const v = target.getAttribute("data-value");
+            inp.value = inp.value.trim() ? inp.value.trim() + "; " + v : v;
+          }
+          else if (act === "toggle-tag") {
+            const tag = target.getAttribute("data-tag");
+            if (selectedQuickTags.has(tag)) selectedQuickTags.delete(tag); else selectedQuickTags.add(tag);
+            renderQuickTagPills();
+          }
+          else if (act === "filter-ledger-open") { resetLedgerFilters(); document.getElementById("flt_status").value = "Ongoing"; switchTab("ledger"); }
+          else if (act === "reset-ledger-filters") resetLedgerFilters();
+          else if (act === "export-csv-filtered") exportCsv(true);
+          else if (act === "export-csv-all") exportCsv(false);
+          else if (act === "sort-ledger") {
+            const field = target.getAttribute("data-field");
+            if (ledgerSortField === field) ledgerSortAsc = !ledgerSortAsc; else { ledgerSortField = field; ledgerSortAsc = false; }
+            renderLedger();
+          }
+          else if (act === "edit-entry") loadEntryIntoQuickLog(id);
+          else if (act === "review-entry") { activeReviewId = id; document.getElementById("rev_filterMode").value = "all"; switchTab("review"); }
+          else if (act === "duplicate-entry") {
+            const orig = entries.find(function (x) { return x.id === id; });
+            if (orig) {
+              const copy = JSON.parse(JSON.stringify(orig));
+              copy.id = generateId(); copy.date = todayIso(); copy.title = orig.title + " (Copy)";
+              entries.unshift(copy); saveState(); renderLedger(); showToast("Duplicated.");
+            }
+          }
+          else if (act === "archive-entry") {
+            const item = entries.find(function (x) { return x.id === id; });
+            if (item) { item.archived = !item.archived; saveState(); renderLedger(); }
+          }
+          else if (act === "delete-entry") {
+            const item = entries.find(function (x) { return x.id === id; });
+            if (item && confirm('Delete "' + item.title + '"?')) {
+              entries = entries.filter(function (x) { return x.id !== id; });
+              saveState(); renderLedger(); showToast("Deleted.");
+            }
+          }
+          else if (act === "select-review") { activeReviewId = id; renderReviewSelector(); renderReviewDetail(); }
+          else if (act === "edit-active-review") { if (activeReviewId) loadEntryIntoQuickLog(activeReviewId); }
+          else if (act === "select-export-group") {
+            const mode = target.getAttribute("data-group");
+            const pool = getMatchingExportPool();
+            selectedExportIds.clear();
+            if (mode === "all") pool.forEach(function (x) { selectedExportIds.add(x.id); });
+            else if (mode === "candidates") pool.forEach(function (x) { if (isTopCandidate(x)) selectedExportIds.add(x.id); });
+            renderExportChecklist(pool); generateTransferSummaryText(pool);
+          }
+          else if (act === "copy-summary") {
+            const txt = document.getElementById("exportPlainText").value;
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { showToast("Copied!"); });
+          }
+          else if (act === "download-summary") {
+            downloadBlob(document.getElementById("exportPlainText").value, "CY27_Summary_" + todayIso() + ".txt", "text/plain;charset=utf-8");
+          }
+          else if (act === "clear-all") {
+            if (confirm("Erase ALL entries on this device?")) { entries = []; saveState(); renderDashboard(); showToast("Cleared."); }
+          }
+        });
+
+        document.getElementById("quickLogForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (collectAndUpsertQuickLog()) { showToast("Saved on device."); resetQuickLogForm(); switchTab("dashboard"); }
+        });
+
+        document.getElementById("monthlyReviewForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const item = entries.find(function (x) { return x.id === activeReviewId; });
+          if (!item) return;
+          const recUse = document.getElementById("mr_recommendedUse").value;
+          item.review = {
+            problem: document.getElementById("mr_problem").value.trim(),
+            leadershipAction: document.getElementById("mr_leadershipAction").value.trim(),
+            method: document.getElementById("mr_method").value.trim(),
+            measurableResult: document.getElementById("mr_measurableResult").value.trim(),
+            supportedCapability: document.getElementById("mr_supportedCapability").value.trim(),
+            missionLinkage: document.getElementById("mr_missionLinkage").value.trim(),
+            evidenceRetained: document.getElementById("mr_evidenceRetained").value.trim(),
+            missingMetric: document.getElementById("mr_missingMetric").value.trim(),
+            recommendedUse: recUse
+          };
+          if (recUse && item.potentialUse === "Not Yet Determined") item.potentialUse = recUse;
+          saveState(); renderReviewSelector(); renderReviewDetail(); showToast("Review saved.");
+        });
+
+        document.addEventListener("input", function (e) {
+          if (e.target.classList.contains("guardrail-watch")) scanFormGuardrails();
+          if (e.target.classList.contains("ledger-filter-input")) renderLedger();
+          if (e.target.id === "rev_search") renderReviewSelector();
+        });
+
+        document.addEventListener("change", function (e) {
+          if (e.target.classList.contains("ledger-filter-change")) renderLedger();
+          if (e.target.id === "rev_filterMode") renderReviewSelector();
+          if (e.target.id === "exp_preset") {
+            const ranges = { "all": ["", ""], "cy27_q1": ["2027-01-01", "2027-03-31"], "cy27_q2": ["2027-04-01", "2027-06-30"], "cy27_q3": ["2027-07-01", "2027-09-30"], "cy27_q4": ["2027-10-01", "2027-12-31"], "cy27_full": ["2027-01-01", "2027-12-31"] };
+            const pair = ranges[e.target.value] || ["", ""];
+            document.getElementById("exp_from").value = pair[0];
+            document.getElementById("exp_to").value = pair[1];
+            refreshExportCandidates(true);
+          }
+          if (e.target.classList.contains("export-filter-change")) refreshExportCandidates(false);
+          if (e.target.classList.contains("export-row-check")) {
+            const rowId = e.target.getAttribute("data-id");
+            if (e.target.checked) selectedExportIds.add(rowId); else selectedExportIds.delete(rowId);
+            const pool = getMatchingExportPool();
+            renderExportChecklist(pool); generateTransferSummaryText(pool);
+          }
+          if (e.target.id === "imp_file") {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const mode = document.getElementById("imp_mode").value;
+            const r = new FileReader();
+            r.onload = function (ev) {
+              try {
+                const parsed = JSON.parse(ev.target.result);
+                const arr = (Array.isArray(parsed) ? parsed : parsed.entries).filter(function (x) { return x && x.title; }).map(sanitizeEntryObject);
+                if (mode === "replace") entries = arr;
+                else {
+                  const map = new Map(entries.map(function (x) { return [x.id, x]; }));
+                  arr.forEach(function (x) { map.set(x.id, x); });
+                  entries = Array.from(map.values()).sort(function (a, b) { return b.date.localeCompare(a.date); });
+                }
+                saveState(); renderDashboard(); showToast("Restored " + arr.length + " entries.");
+              } catch (err) { alert("Invalid JSON backup."); }
+              e.target.value = "";
+            };
+            r.readAsText(file);
+          }
+          if (e.target.id === "imp_csv_file") {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = function (ev) {
+              try {
+                const rows = parseCsvRows(ev.target.result);
+                const hMap = {};
+                rows[0].forEach(function (h, i) { hMap[String(h || "").trim().toLowerCase()] = i; });
+                const col = function (row, name) { const idx = hMap[name.toLowerCase()]; return idx !== undefined && row[idx] !== undefined ? String(row[idx]).trim() : ""; };
+                let count = 0;
+                const map = new Map(entries.map(function (x) { return [x.id, x]; }));
+                for (let i = 1; i < rows.length; i++) {
+                  const title = col(rows[i], "Title");
+                  if (!title || /^\[Sample\]/i.test(title)) continue;
+                  const item = sanitizeEntryObject({
+                    id: col(rows[i], "ID") || generateId(),
+                    date: col(rows[i], "Date") || todayIso(),
+                    workType: col(rows[i], "Work Type"),
+                    alq: col(rows[i], "Primary ALQ"),
+                    title: title,
+                    workCompleted: col(rows[i], "Work Completed"),
+                    output: col(rows[i], "Output or Deliverable"),
+                    supportedOrg: col(rows[i], "Supported Organization/Customer"),
+                    evidence: col(rows[i], "Evidence Reference"),
+                    status: col(rows[i], "Status"),
+                    nextAction: col(rows[i], "Next Action"),
+                    suspenseDate: col(rows[i], "Suspense Date"),
+                    importance: col(rows[i], "Importance"),
+                    potentialUse: col(rows[i], "Potential Use"),
+                    tags: col(rows[i], "Tags") ? col(rows[i], "Tags").split(";").map(function (t) { return t.trim(); }) : []
+                  });
+                  map.set(item.id, item); count++;
+                }
+                entries = Array.from(map.values()).sort(function (a, b) { return b.date.localeCompare(a.date); });
+                saveState(); renderDashboard(); showToast("Imported " + count + " CSV entries.");
+              } catch (err) { alert("CSV import error."); }
+              e.target.value = "";
+            };
+            r.readAsText(file);
+          }
+        });
+      }
+
+      loadState();
+      initControls();
+      bindEvents();
+      updateBackupBanner();
+      updateStorageStats();
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
