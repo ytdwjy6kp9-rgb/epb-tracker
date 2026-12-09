@@ -7,10 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="CY27 Ledger" />
+  <meta name="apple-mobile-web-app-title" content="EPB Tracker" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f172a'/%3E%3Crect x='36' y='32' width='120' height='128' rx='12' fill='%231d4ed8'/%3E%3Cpath d='M60 72h72M60 100h72M60 128h46' stroke='%23ffffff' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <title>CY27 Productivity and Accomplishment Ledger</title>
+  <title>EPB Tracker — Multi-Year Productivity &amp; Accomplishment Ledger</title>
   <style>
     :root {
       --bg: #f4f6f8;
@@ -57,7 +57,7 @@
     }
 
     .header-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -66,12 +66,23 @@
       gap: 10px;
     }
 
-    .brand-title { margin: 0; font-size: 17px; font-weight: 700; }
+    .brand-title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
     .brand-subtitle { margin: 2px 0 0; font-size: 12px; color: #cbd5e1; }
     .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
+    .year-scope-select {
+      width: auto !important;
+      background: #1e293b !important;
+      color: #f8fafc !important;
+      border: 1px solid #475569 !important;
+      padding: 6px 10px !important;
+      font-size: 12.5px !important;
+      font-weight: 600;
+      border-radius: 7px !important;
+    }
+
     .banner-stack {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 10px auto 0;
       padding: 0 12px;
       display: flex;
@@ -92,6 +103,8 @@
       background: var(--surface);
     }
 
+    .banner-autosave-unlinked { background: #fffbeb; border: 2px solid #f59e0b; color: #78350f; }
+    .banner-autosave-active { background: #f0fdf4; border: 2px solid #22c55e; color: #14532d; }
     .banner-backup-due { background: var(--warn-soft); border-color: var(--warn-border); color: #78350f; }
     .banner-backup-ok { background: var(--success-soft); border-color: #86efac; color: #14532d; }
     .banner-hygiene { background: #f1f5f9; border-color: #cbd5e1; color: #334155; font-size: 12px; }
@@ -107,7 +120,7 @@
     }
 
     .nav-inner {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 0 8px;
       display: flex;
@@ -122,7 +135,7 @@
       background: transparent;
       border: none;
       border-bottom: 3px solid transparent;
-      padding: 12px 12px;
+      padding: 12px 13px;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 600;
@@ -131,10 +144,11 @@
       white-space: nowrap;
     }
 
+    .nav-tab:hover { color: var(--text); }
     .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
     .main-container {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 14px auto 48px;
       padding: 0 12px;
     }
@@ -219,7 +233,7 @@
       width: 100%;
       padding: 10px 11px;
       font-family: inherit;
-      font-size: 16px; /* Prevents iPhone Safari auto-zoom jump */
+      font-size: 16px;
       color: var(--text);
       background: #fff;
       border: 1px solid var(--border-strong);
@@ -264,6 +278,7 @@
       font-size: 12px;
       cursor: pointer;
     }
+    .quick-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 
     .btn {
       appearance: none;
@@ -283,7 +298,9 @@
 
     .btn-sm { padding: 6px 10px; font-size: 12px; }
     .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
     .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-alt); }
     .btn-warn { background: #d97706; color: #fff; }
     .btn-danger { background: var(--surface); color: var(--danger); border-color: #fca5a5; }
 
@@ -333,13 +350,13 @@
     .review-layout { display: grid; grid-template-columns: 320px 1fr; gap: 14px; align-items: start; }
     @media (max-width: 900px) { .review-layout { grid-template-columns: 1fr; } }
 
-    .selector-list { max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .selector-list { max-height: 420px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
     .selector-item { padding: 10px 12px; border-bottom: 1px solid var(--border); cursor: pointer; background: var(--surface); }
     .selector-item.active { background: var(--primary-soft); border-left: 4px solid var(--primary); }
 
     .export-preview {
       width: 100%;
-      min-height: 320px;
+      min-height: 340px;
       font-family: var(--mono);
       font-size: 12px;
       line-height: 1.5;
@@ -390,10 +407,11 @@
   <header class="app-header">
     <div class="header-inner">
       <div>
-        <h1 class="brand-title">CY27 Productivity &amp; Accomplishment Ledger</h1>
-        <p class="brand-subtitle">Private On-Device App &bull; Works Offline &bull; Factual Record</p>
+        <h1 class="brand-title">EPB Tracker</h1>
+        <p class="brand-subtitle">Multi-Year Productivity, Award &amp; Accomplishment Ledger &bull; Offline-First</p>
       </div>
       <div class="header-actions">
+        <select id="globalYearScope" class="year-scope-select" aria-label="Filter Dashboard View by Year"></select>
         <button type="button" class="btn btn-primary btn-sm" data-action="new-quicklog">+ Quick Log</button>
         <button type="button" class="btn btn-secondary btn-sm" data-action="share-backup">Save Backup</button>
       </div>
@@ -401,9 +419,19 @@
   </header>
 
   <div class="banner-stack">
+    <!-- Desktop-Only Hard-Drive Auto-Save Bar (Hidden automatically on iPhone/Android) -->
+    <div id="masterFileBanner" class="banner banner-autosave-unlinked" style="display:none;">
+      <div id="masterFileText"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" class="btn btn-sm btn-primary" data-action="open-master-file">Open Master File (.json)</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-action="create-master-file">Create Master File (.json)</button>
+      </div>
+    </div>
+
+    <!-- Weekly Backup / Snapshot Reminder -->
     <div id="backupBanner" class="banner banner-backup-due">
       <div id="backupBannerText">
-        <strong>Weekly Backup Reminder:</strong> Save a backup to your phone's Files once a week so lost or reset phones never erase your CY27 record.
+        <strong>Weekly Backup Reminder:</strong> Save a backup once a week so lost phones or cleared browsers never erase your multi-year record.
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-sm btn-warn" data-action="share-backup">Save Weekly Backup</button>
@@ -413,7 +441,7 @@
 
     <div class="banner banner-hygiene">
       <div>
-        <strong>UNCLASSIFIED / NON-SENSITIVE ONLY:</strong> Entries stay 100% on your own device. Never enter names/PII, CUI, classified info, medical/profiles/appointments, or sensitive operational details. Use generic evidence references only.
+        <strong>UNCLASSIFIED / NON-SENSITIVE ONLY:</strong> Entries stay 100% on your own device. Exclude names/PII, CUI, classified info, medical/profiles/appointments, and sensitive ops details. Use generic evidence references only.
       </div>
     </div>
 
@@ -455,7 +483,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Top Candidate Accomplishments</h2>
-              <p class="card-subtitle">Factual candidates for quarterly awards or EPBs</p>
+              <p class="card-subtitle">Factual candidates for awards, EPBs, or decorations</p>
             </div>
             <button type="button" class="btn btn-sm btn-secondary" data-action="go-tab" data-target="export">Export</button>
           </div>
@@ -476,7 +504,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Entries Needing Evidence or Measurable Result</h2>
-              <p class="card-subtitle">Close missing numbers and references while fresh</p>
+              <p class="card-subtitle">Close missing numbers and generic references while facts are fresh</p>
             </div>
             <button type="button" class="btn btn-sm btn-secondary" data-action="go-tab" data-target="review">Monthly Review</button>
           </div>
@@ -578,11 +606,12 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Full Ledger</h2>
-            <p class="card-subtitle">Search, filter, edit, duplicate, archive, or delete</p>
+            <h2 class="card-title">Full Multi-Year Ledger</h2>
+            <p class="card-subtitle">Search, filter, edit, duplicate, archive closed cycles, or export CSV</p>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-sm btn-secondary" data-action="reset-ledger-filters">Clear Filters</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-action="archive-filtered" title="Archive completed entries in current filter after an EPB or award closes out">Archive Filtered Completed</button>
             <button type="button" class="btn btn-sm btn-secondary" data-action="export-csv-filtered">Export CSV</button>
           </div>
         </div>
@@ -625,11 +654,11 @@
             <select id="flt_tag" class="ledger-filter-change"></select>
           </div>
           <div class="col-4">
-            <label class="field-label" for="flt_archive">State</label>
+            <label class="field-label" for="flt_archive">Record State</label>
             <select id="flt_archive" class="ledger-filter-change">
-              <option value="active">Active Only</option>
-              <option value="archived">Archived Only</option>
-              <option value="all">All</option>
+              <option value="active">Active Cycle Only</option>
+              <option value="archived">Archived (Past Cycles)</option>
+              <option value="all">All Multi-Year History</option>
             </select>
           </div>
         </div>
@@ -735,13 +764,13 @@
       </div>
     </section>
 
-    <!-- 4. QUARTERLY EXPORT -->
+    <!-- 4. EXPORT (MULTI-YEAR + SCOD CYCLES) -->
     <section id="view-export" class="view-section">
       <div class="card">
         <div class="card-header">
           <div>
             <h2 class="card-title">Transfer Summary for EPB/Award Review</h2>
-            <p class="card-subtitle">Share factual candidates &amp; verification gaps directly with your supervisor</p>
+            <p class="card-subtitle">Multi-year quarterly, annual &amp; Enlisted SCOD rating-window generator</p>
           </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-sm btn-primary" data-action="share-summary">Share / Send Summary</button>
@@ -752,27 +781,48 @@
 
         <div class="form-grid" style="margin-bottom:12px;">
           <div class="col-3">
-            <label class="field-label" for="exp_preset">Period Preset</label>
+            <label class="field-label" for="exp_year">Closeout / Target Year</label>
+            <select id="exp_year"></select>
+          </div>
+          <div class="col-3">
+            <label class="field-label" for="exp_preset">Quarter or Rank SCOD Cycle</label>
             <select id="exp_preset">
-              <option value="all">All Dates</option>
-              <option value="cy27_q1">CY27 Q1 (Jan–Mar 2027)</option>
-              <option value="cy27_q2">CY27 Q2 (Apr–Jun 2027)</option>
-              <option value="cy27_q3">CY27 Q3 (Jul–Sep 2027)</option>
-              <option value="cy27_q4">CY27 Q4 (Oct–Dec 2027)</option>
-              <option value="cy27_full">Full CY27 (Jan–Dec 2027)</option>
+              <option value="all">All Dates (Custom)</option>
+              <optgroup label="Calendar Quarters &amp; Annual">
+                <option value="q1">Q1 (1 Jan – 31 Mar)</option>
+                <option value="q2">Q2 (1 Apr – 30 Jun)</option>
+                <option value="q3">Q3 (1 Jul – 30 Sep)</option>
+                <option value="q4">Q4 (1 Oct – 31 Dec)</option>
+                <option value="cy">Full Calendar Year (1 Jan – 31 Dec)</option>
+              </optgroup>
+              <optgroup label="Enlisted SCOD 12-Month Cycles">
+                <option value="scod_e5">SSgt / E-5 SCOD (1 Feb prev – 31 Jan)</option>
+                <option value="scod_e4">SrA / E-4 SCOD (1 Apr prev – 31 Mar)</option>
+                <option value="scod_e9">CMSgt / E-9 SCOD (1 Jun prev – 31 May)</option>
+                <option value="scod_e8">SMSgt / E-8 SCOD (1 Aug prev – 31 Jul)</option>
+                <option value="scod_e7">MSgt / E-7 SCOD (1 Oct prev – 30 Sep)</option>
+                <option value="scod_e6">TSgt / E-6 SCOD (1 Dec prev – 30 Nov)</option>
+              </optgroup>
             </select>
           </div>
           <div class="col-3">
-            <label class="field-label" for="exp_from">From</label>
+            <label class="field-label" for="exp_from">Date From</label>
             <input type="date" id="exp_from" class="export-filter-change" />
           </div>
           <div class="col-3">
-            <label class="field-label" for="exp_to">To</label>
+            <label class="field-label" for="exp_to">Date To</label>
             <input type="date" id="exp_to" class="export-filter-change" />
           </div>
-          <div class="col-3">
-            <label class="field-label" for="exp_filterUse">Potential Use</label>
+          <div class="col-6">
+            <label class="field-label" for="exp_filterUse">Filter Potential Use</label>
             <select id="exp_filterUse" class="export-filter-change"></select>
+          </div>
+          <div class="col-6">
+            <label class="field-label" for="exp_includeArchived">Include Archived Cycles?</label>
+            <select id="exp_includeArchived" class="export-filter-change">
+              <option value="active">Active Entries Only</option>
+              <option value="all">Active + Archived (For PCS / Deployment Decorations)</option>
+            </select>
           </div>
         </div>
 
@@ -799,7 +849,7 @@
           </table>
         </div>
 
-        <label class="field-label" for="exportPlainText">Plain-Text Preview</label>
+        <label class="field-label" for="exportPlainText">Plain-Text Preview (“Transfer Summary for EPB/Award Review”)</label>
         <textarea id="exportPlainText" class="export-preview" readonly></textarea>
       </div>
     </section>
@@ -811,22 +861,22 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Backup, Share &amp; Restore</h2>
-              <p class="card-subtitle">Save weekly backups to your phone's Files app or export CSV</p>
+              <p class="card-subtitle">Works across years, phone upgrades, and desktop Edge</p>
             </div>
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
             <button type="button" class="btn btn-primary" data-action="share-backup">Save / Share JSON Backup</button>
-            <button type="button" class="btn btn-secondary" data-action="export-csv-all">Export All to CSV</button>
+            <button type="button" class="btn btn-secondary" data-action="export-csv-all">Export All History to CSV</button>
           </div>
           <p id="backupMetaDetails" style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px;"></p>
 
-          <div class="divider-title">Restore JSON Backup</div>
+          <div class="divider-title">Restore JSON Backup (Compatible With Earlier Versions)</div>
           <div class="form-grid">
             <div class="col-6">
               <label class="field-label" for="imp_mode">Import Mode</label>
               <select id="imp_mode">
-                <option value="merge">Merge (Safe update / add new)</option>
+                <option value="merge">Merge by ID (Safe update / add new)</option>
                 <option value="replace">Replace Entire Ledger</option>
               </select>
             </div>
@@ -848,14 +898,14 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Phone Install &amp; OPSEC Guide</h2>
-              <p class="card-subtitle">Quick reference for you and your troops</p>
+              <h2 class="card-title">Multi-Year Rollover &amp; OPSEC Guide</h2>
+              <p class="card-subtitle">Keeping your tracker clean across rating cycles</p>
             </div>
           </div>
           <ul style="margin-top:0; padding-left:18px; font-size:13px;">
-            <li><strong>iPhone Install:</strong> Open in Safari &rarr; tap <strong>Share</strong> (&uarr;) &rarr; <strong>Add to Home Screen</strong>.</li>
-            <li><strong>Android Install:</strong> Open in Chrome &rarr; tap <strong>Menu (&vellip;)</strong> &rarr; <strong>Add to Home screen / Install app</strong>.</li>
-            <li><strong>Strict Data Rule:</strong> Keep all entries unclassified and generic. Never enter names/PII, CUI, medical/profile notes, or sensitive schedules/ops details.</li>
+            <li><strong>After SCOD Closeout:</strong> Filter <em>2. Ledger</em> by your closed rating dates and tap <strong>Archive Filtered Completed</strong>. Your Dashboard resets cleanly for the new cycle while keeping past years saved for PCS/Deployment Decorations.</li>
+            <li><strong>Phone Install:</strong> iPhone Safari &rarr; <strong>Share (&uarr;) &rarr; Add to Home Screen</strong>. Android Chrome &rarr; <strong>Menu (&vellip;) &rarr; Add to Home screen</strong>.</li>
+            <li><strong>Strict Data Rule:</strong> Unclassified, generic facts only—no names/PII, CUI, medical/profiles, or sensitive ops schedules.</li>
           </ul>
           <p id="storageStatsText" style="font-size:12px; color:var(--text-muted);"></p>
           <div style="margin-top:12px;">
@@ -873,7 +923,7 @@
     (function () {
       "use strict";
 
-      if ("serviceWorker" in navigator) {
+      if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
         window.addEventListener("load", function () {
           navigator.serviceWorker.register("./sw.js").catch(function () {});
         });
@@ -882,9 +932,44 @@
         navigator.storage.persist().catch(function () {});
       }
 
-      const STORAGE_KEY = "cy27_pwa_ledger_entries_v1";
-      const META_KEY = "cy27_pwa_ledger_meta_v1";
+      /* ==================== STORAGE & PLATFORM DETECTION ==================== */
+      const STORAGE_KEY = "epb_tracker_entries_v1";
+      const META_KEY = "epb_tracker_meta_v1";
+      const LEGACY_KEYS = [
+        "cy27_pwa_ledger_entries_v1",
+        "cy27_productivity_ledger_entries_v3",
+        "cy27_productivity_ledger_entries_v1"
+      ];
 
+      const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+      const desktopFilePickerSupported = !isMobileDevice &&
+        typeof window.showOpenFilePicker === "function" &&
+        typeof window.showSaveFilePicker === "function";
+
+      let localStorageAvailable = false;
+      const memoryFallback = {};
+      try {
+        const probe = "__epb_probe__";
+        window.localStorage.setItem(probe, "1");
+        window.localStorage.removeItem(probe);
+        localStorageAvailable = true;
+      } catch (e) { localStorageAvailable = false; }
+
+      function safeGetItem(k) {
+        if (localStorageAvailable) {
+          try { return window.localStorage.getItem(k); } catch (e) {}
+        }
+        return Object.prototype.hasOwnProperty.call(memoryFallback, k) ? memoryFallback[k] : null;
+      }
+
+      function safeSetItem(k, v) {
+        memoryFallback[k] = v;
+        if (localStorageAvailable) {
+          try { window.localStorage.setItem(k, v); } catch (e) { localStorageAvailable = false; }
+        }
+      }
+
+      /* ==================== CONSTANTS ==================== */
       const WORK_TYPES = [
         "Routine Sustainment", "Mission Execution", "Leadership",
         "Resource Management", "Process Improvement",
@@ -906,13 +991,19 @@
         "Funding", "Deployment", "Education", "Community Involvement", "Other"
       ];
       const EVIDENCE_SUGGESTIONS = [
-        "training tracker dated 3 Dec", "coordination email",
+        "training tracker", "coordination email",
         "meeting minutes", "approved checklist", "supervisor feedback"
       ];
       const SENSITIVE_TERMS_REGEX = /\b(ssn|social security|diagnosis|diagnoses|medical|treatment|patient|hipaa|profile paperwork|shaving profile|physical profile|clinic|hospital|doctor|appointment|classified|secret|top secret|ts\/sci|noforn|cui|dob|date of birth|home address)\b/i;
 
+      /* ==================== STATE ==================== */
       let entries = [];
-      let meta = { lastBackupAt: null };
+      let meta = { lastBackupAt: null, lastDiskSaveAt: null };
+      let masterFileHandle = null;
+      let masterFileName = "";
+      let hasUnsavedDiskChanges = false;
+      let globalYearFilter = "all";
+
       let selectedQuickTags = new Set();
       let ledgerSortField = "date";
       let ledgerSortAsc = false;
@@ -933,8 +1024,12 @@
           String(now.getDate()).padStart(2, "0");
       }
 
+      function currentYearNum() {
+        return new Date().getFullYear();
+      }
+
       function generateId() {
-        return "cy27_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+        return "epb_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
       }
 
       function showToast(msg) {
@@ -974,23 +1069,199 @@
         };
       }
 
+      /* ==================== DYNAMIC MULTI-YEAR ENGINE ==================== */
+      function getAvailableYears() {
+        const cur = currentYearNum();
+        const yearSet = new Set([cur - 1, cur, cur + 1, cur + 2]);
+        entries.forEach(function (e) {
+          if (e.date && /^\d{4}/.test(e.date)) {
+            yearSet.add(Number(e.date.slice(0, 4)));
+          }
+        });
+        return Array.from(yearSet).sort(function (a, b) { return b - a; });
+      }
+
+      function refreshYearDropdowns() {
+        const years = getAvailableYears();
+        const scopeSel = document.getElementById("globalYearScope");
+        const prevScope = scopeSel.value || globalYearFilter || "all";
+        scopeSel.innerHTML = '<option value="all">View: All Active Years</option>' +
+          years.map(function (y) { return '<option value="' + y + '">View: CY ' + y + '</option>'; }).join("");
+        scopeSel.value = years.map(String).indexOf(prevScope) !== -1 ? prevScope : "all";
+        globalYearFilter = scopeSel.value;
+
+        const expYearSel = document.getElementById("exp_year");
+        const prevExpYear = expYearSel.value || String(currentYearNum());
+        expYearSel.innerHTML = years.map(function (y) {
+          return '<option value="' + y + '">' + y + '</option>';
+        }).join("");
+        expYearSel.value = years.map(String).indexOf(prevExpYear) !== -1 ? prevExpYear : String(currentYearNum());
+      }
+
+      function computePresetDates(yearNum, preset) {
+        const y = Number(yearNum);
+        const prev = y - 1;
+        const map = {
+          "q1": [y + "-01-01", y + "-03-31"],
+          "q2": [y + "-04-01", y + "-06-30"],
+          "q3": [y + "-07-01", y + "-09-30"],
+          "q4": [y + "-10-01", y + "-12-31"],
+          "cy": [y + "-01-01", y + "-12-31"],
+          "scod_e5": [prev + "-02-01", y + "-01-31"],
+          "scod_e4": [prev + "-04-01", y + "-03-31"],
+          "scod_e9": [prev + "-06-01", y + "-05-31"],
+          "scod_e8": [prev + "-08-01", y + "-07-31"],
+          "scod_e7": [prev + "-10-01", y + "-09-30"],
+          "scod_e6": [prev + "-12-01", y + "-11-30"]
+        };
+        return map[preset] || ["", ""];
+      }
+
+      /* ==================== DESKTOP HARD-DRIVE AUTO-SAVE ==================== */
+      function buildMasterPayload() {
+        return {
+          app: "EPB Tracker",
+          schemaVersion: 4,
+          savedAt: new Date().toISOString(),
+          meta: meta,
+          entryCount: entries.length,
+          entries: entries
+        };
+      }
+
+      async function writeToMasterFile() {
+        if (!masterFileHandle) return false;
+        try {
+          const perm = await masterFileHandle.queryPermission({ mode: "readwrite" });
+          if (perm !== "granted") {
+            const req = await masterFileHandle.requestPermission({ mode: "readwrite" });
+            if (req !== "granted") throw new Error("Write permission declined");
+          }
+          const writable = await masterFileHandle.createWritable();
+          await writable.write(JSON.stringify(buildMasterPayload(), null, 2));
+          await writable.close();
+          meta.lastDiskSaveAt = new Date().toISOString();
+          hasUnsavedDiskChanges = false;
+          safeSetItem(META_KEY, JSON.stringify(meta));
+          updateMasterBanner();
+          updateStorageStats();
+          return true;
+        } catch (err) {
+          hasUnsavedDiskChanges = true;
+          updateMasterBanner("Auto-save paused (" + err.message + "). Click Open Master File to reconnect.");
+          return false;
+        }
+      }
+
+      async function createNewMasterFile() {
+        if (!desktopFilePickerSupported) return;
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: "EPB_Tracker_Master.json",
+            types: [{ description: "EPB Tracker Master JSON", accept: { "application/json": [".json"] } }]
+          });
+          masterFileHandle = handle;
+          masterFileName = handle.name || "EPB_Tracker_Master.json";
+          if (await writeToMasterFile()) showToast("Master File linked: " + masterFileName);
+        } catch (err) {
+          if (err && err.name !== "AbortError") alert("Could not create Master File: " + err.message);
+        }
+      }
+
+      async function openMasterFile() {
+        if (!desktopFilePickerSupported) return;
+        try {
+          const handles = await window.showOpenFilePicker({
+            multiple: false,
+            types: [{ description: "EPB Tracker Master JSON", accept: { "application/json": [".json"] } }]
+          });
+          if (!handles || !handles.length) return;
+          const handle = handles[0];
+          await handle.requestPermission({ mode: "readwrite" });
+          const file = await handle.getFile();
+          const rawText = (await file.text()).trim();
+          let loadedEntries = [];
+          if (rawText) {
+            const parsed = JSON.parse(rawText);
+            const arr = Array.isArray(parsed) ? parsed : parsed.entries;
+            if (!Array.isArray(arr)) throw new Error("Not a valid tracker JSON file.");
+            loadedEntries = arr.filter(function (x) { return x && x.title && !/^\[Sample\]/i.test(x.title); }).map(sanitizeEntryObject);
+          }
+          if (entries.length > 0 && hasUnsavedDiskChanges) {
+            if (confirm("Merge " + entries.length + " current session entry/entries into " + handle.name + "?")) {
+              const map = new Map(loadedEntries.map(function (e) { return [e.id, e]; }));
+              entries.forEach(function (e) { map.set(e.id, e); });
+              loadedEntries = Array.from(map.values());
+            }
+          }
+          entries = loadedEntries.sort(function (a, b) { return b.date.localeCompare(a.date); });
+          masterFileHandle = handle;
+          masterFileName = handle.name;
+          hasUnsavedDiskChanges = false;
+          safeSetItem(STORAGE_KEY, JSON.stringify(entries));
+          await writeToMasterFile();
+          refreshYearDropdowns();
+          refreshAllViews();
+          showToast("Loaded Master File: " + masterFileName);
+        } catch (err) {
+          if (err && err.name !== "AbortError") alert("Could not open Master File: " + err.message);
+        }
+      }
+
+      function updateMasterBanner(errText) {
+        const banner = document.getElementById("masterFileBanner");
+        const text = document.getElementById("masterFileText");
+        if (!desktopFilePickerSupported) {
+          banner.style.display = "none";
+          return;
+        }
+        banner.style.display = "flex";
+        if (errText) {
+          banner.className = "banner banner-autosave-unlinked";
+          text.innerHTML = "<strong>" + escapeHtml(errText) + "</strong>";
+          return;
+        }
+        if (masterFileHandle) {
+          banner.className = "banner banner-autosave-active";
+          const t = meta.lastDiskSaveAt ? new Date(meta.lastDiskSaveAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+          text.innerHTML = "<strong>HARD-DRIVE AUTO-SAVE ACTIVE:</strong> Linked to <code>" + escapeHtml(masterFileName) + "</code> (" + entries.length + " entries" + (t ? ", saved " + t : "") + ").";
+        } else {
+          banner.className = "banner banner-autosave-unlinked";
+          text.innerHTML = "<strong>Desktop Hard-Drive Auto-Save:</strong> Click <strong>Open Master File</strong> (or <strong>Create Master File</strong> on Day 1) so overnight browser cleanup never erases work.";
+        }
+      }
+
+      /* ==================== LOAD & SAVE STATE ==================== */
       function loadState() {
         try {
-          const rawMeta = localStorage.getItem(META_KEY);
-          if (rawMeta) meta = Object.assign({ lastBackupAt: null }, JSON.parse(rawMeta));
-          const rawEntries = localStorage.getItem(STORAGE_KEY);
+          const rawMeta = safeGetItem(META_KEY);
+          if (rawMeta) meta = Object.assign({ lastBackupAt: null, lastDiskSaveAt: null }, JSON.parse(rawMeta));
+          let rawEntries = safeGetItem(STORAGE_KEY);
+          if (!rawEntries) {
+            for (let i = 0; i < LEGACY_KEYS.length; i++) {
+              const legacy = safeGetItem(LEGACY_KEYS[i]);
+              if (legacy) { rawEntries = legacy; break; }
+            }
+          }
           if (rawEntries) {
             const parsed = JSON.parse(rawEntries);
-            if (Array.isArray(parsed)) entries = parsed.map(sanitizeEntryObject);
+            if (Array.isArray(parsed)) {
+              entries = parsed
+                .filter(function (x) { return x && x.title && !x.isSample && !/^\[Sample\]/i.test(x.title); })
+                .map(sanitizeEntryObject);
+              safeSetItem(STORAGE_KEY, JSON.stringify(entries));
+            }
           }
         } catch (e) { entries = []; }
       }
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-          localStorage.setItem(META_KEY, JSON.stringify(meta));
-        } catch (e) {}
+      function saveState(markDirty) {
+        if (markDirty !== false) hasUnsavedDiskChanges = true;
+        safeSetItem(STORAGE_KEY, JSON.stringify(entries));
+        safeSetItem(META_KEY, JSON.stringify(meta));
+        refreshYearDropdowns();
+        if (masterFileHandle) writeToMasterFile();
+        else updateMasterBanner();
         updateBackupBanner();
         updateStorageStats();
       }
@@ -1002,18 +1273,18 @@
 
         if (!meta.lastBackupAt) {
           banner.className = "banner banner-backup-due";
-          textEl.innerHTML = "<strong>Weekly Backup Reminder:</strong> Tap <strong>Save Weekly Backup</strong> once a week so phone resets never erase your CY27 ledger.";
-          if (metaEl) metaEl.textContent = "Last Backup: Never saved.";
+          textEl.innerHTML = "<strong>Weekly Backup Reminder:</strong> Tap <strong>Save Weekly Backup</strong> once a week so lost phones or resets never erase your multi-year record.";
+          if (metaEl) metaEl.textContent = "Last Weekly Backup: Never saved.";
           return;
         }
         const lastDate = new Date(meta.lastBackupAt);
         const diffDays = Math.floor((Date.now() - lastDate.getTime()) / (1000 * 60 * 60 * 24));
         const formatted = lastDate.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-        if (metaEl) metaEl.textContent = "Last Backup: " + formatted + " (" + (diffDays === 0 ? "today" : diffDays + " day(s) ago") + ").";
+        if (metaEl) metaEl.textContent = "Last Weekly Backup: " + formatted + " (" + (diffDays === 0 ? "today" : diffDays + " day(s) ago") + ").";
 
         if (diffDays >= 7) {
           banner.className = "banner banner-backup-due";
-          textEl.innerHTML = "<strong>Weekly Backup Overdue (" + diffDays + "d ago):</strong> Save a fresh JSON backup to your phone's Files app.";
+          textEl.innerHTML = "<strong>Weekly Backup Overdue (" + diffDays + "d ago):</strong> Save a fresh JSON backup copy.";
         } else {
           banner.className = "banner banner-backup-ok";
           textEl.innerHTML = "<strong>Weekly Backup Current:</strong> Saved " + (diffDays === 0 ? "today" : diffDays + "d ago") + " (" + escapeHtml(formatted) + ").";
@@ -1025,9 +1296,10 @@
         if (!el) return;
         const activeCount = entries.filter(function (e) { return !e.archived; }).length;
         const archivedCount = entries.filter(function (e) { return e.archived; }).length;
-        el.textContent = "Stored privately on this device: " + activeCount + " active, " + archivedCount + " archived.";
+        el.textContent = "Total Stored Privately: " + activeCount + " active, " + archivedCount + " archived across " + getAvailableYears().length + " calendar window(s).";
       }
 
+      /* ==================== GUARDRAILS & GAPS ==================== */
       function scanFormGuardrails() {
         const nodes = document.querySelectorAll(".guardrail-watch");
         let matched = null;
@@ -1101,6 +1373,7 @@
         return '<span class="badge ' + (map[st] || "") + '">' + escapeHtml(st) + '</span>';
       }
 
+      /* ==================== CONTROLS ==================== */
       function populateSelect(id, options, includeAllLabel) {
         const sel = document.getElementById(id);
         if (!sel) return;
@@ -1139,12 +1412,13 @@
         populateSelect("flt_importance", IMPORTANCE_LEVELS, "All Importance");
         populateSelect("flt_potentialUse", POTENTIAL_USES, "All Uses");
         populateSelect("flt_tag", TAGS, "All Tags");
-        populateSelect("exp_filterUse", POTENTIAL_USES, "All Uses");
+        populateSelect("exp_filterUse", POTENTIAL_USES, "All Potential Uses");
 
         document.getElementById("evidenceChipContainer").innerHTML = EVIDENCE_SUGGESTIONS.map(function (label) {
           return '<button type="button" class="quick-chip" data-action="evidence-chip" data-value="' + escapeHtml(label) + '">+ ' + escapeHtml(label) + '</button>';
         }).join("");
 
+        refreshYearDropdowns();
         resetQuickLogForm();
       }
 
@@ -1163,6 +1437,7 @@
         if (tabName === "backup") { updateBackupBanner(); updateStorageStats(); }
       }
 
+      /* ==================== QUICK LOG ==================== */
       function resetQuickLogForm() {
         document.getElementById("ql_id").value = "";
         document.getElementById("ql_date").value = todayIso();
@@ -1225,7 +1500,7 @@
         } else {
           Object.assign(record, baseFields);
         }
-        saveState();
+        saveState(true);
         return record;
       }
 
@@ -1254,11 +1529,12 @@
         scanFormGuardrails();
       }
 
+      /* ==================== DASHBOARD ==================== */
       function isDateInCurrentWeek(dateStr) {
         if (!dateStr) return false;
         const p = dateStr.split("-").map(Number);
         if (p.length !== 3) return false;
-        const d = new Date(p[0], p[1] - 1, p[2]);
+        const d = new Date(p[0], p - 1, p[2]);
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const dayOfWeek = (today.getDay() + 6) % 7;
@@ -1274,10 +1550,19 @@
         return dateStr.indexOf(ym) === 0;
       }
 
+      function getScopedActiveEntries() {
+        return entries.filter(function (e) {
+          if (e.archived) return false;
+          if (globalYearFilter !== "all" && (!e.date || e.date.slice(0, 4) !== globalYearFilter)) return false;
+          return true;
+        });
+      }
+
       function renderDashboard() {
-        const active = entries.filter(function (e) { return !e.archived; });
-        const completedWeek = active.filter(function (e) { return e.status === "Completed" && isDateInCurrentWeek(e.date); }).length;
-        const completedMonth = active.filter(function (e) { return e.status === "Completed" && isDateInCurrentMonth(e.date); }).length;
+        const active = getScopedActiveEntries();
+        const scopeLabel = globalYearFilter === "all" ? "All Active Years" : ("CY " + globalYearFilter);
+        const completedWeek = entries.filter(function (e) { return !e.archived && e.status === "Completed" && isDateInCurrentWeek(e.date); }).length;
+        const completedMonth = entries.filter(function (e) { return !e.archived && e.status === "Completed" && isDateInCurrentMonth(e.date); }).length;
         const openItems = active.filter(function (e) {
           return e.status !== "Completed" || (e.nextAction && e.nextAction.trim() !== "") || (e.suspenseDate && e.suspenseDate.trim() !== "");
         });
@@ -1286,13 +1571,13 @@
 
         document.getElementById("dashboardKpis").innerHTML =
           '<div class="kpi-card"><div class="kpi-label">This Week</div><div class="kpi-value">' + completedWeek + '</div><div class="kpi-sub">Completed</div></div>' +
-          '<div class="kpi-card"><div class="kpi-label">This Month</div><div class="kpi-value">' + completedMonth + '</div><div class="kpi-sub">' + active.length + ' total active</div></div>' +
-          '<div class="kpi-card"><div class="kpi-label">Open / Suspense</div><div class="kpi-value">' + openItems.length + '</div><div class="kpi-sub">Pending action</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">This Month</div><div class="kpi-value">' + completedMonth + '</div><div class="kpi-sub">' + active.length + ' in ' + escapeHtml(scopeLabel) + '</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Open / Suspense</div><div class="kpi-value">' + openItems.length + '</div><div class="kpi-sub">' + escapeHtml(scopeLabel) + '</div></div>' +
           '<div class="kpi-card"><div class="kpi-label">Needs Metric/Ref</div><div class="kpi-value">' + gapItems.length + '</div><div class="kpi-sub">' + candidates.length + ' candidates</div></div>';
 
         const openListEl = document.getElementById("dashOpenList");
         if (openItems.length === 0) {
-          openListEl.innerHTML = '<li class="empty-state">No open actions or pending suspenses.</li>';
+          openListEl.innerHTML = '<li class="empty-state">No open actions or pending suspenses in ' + escapeHtml(scopeLabel) + '.</li>';
         } else {
           const today = todayIso();
           openListEl.innerHTML = openItems.slice().sort(function (a, b) {
@@ -1309,13 +1594,13 @@
 
         const candEl = document.getElementById("dashCandidatesList");
         if (candidates.length === 0) {
-          candEl.innerHTML = '<li class="empty-state">Tap "+ Quick Log" above to record your first accomplishment.</li>';
+          candEl.innerHTML = '<li class="empty-state">Tap "+ Quick Log" above to record accomplishments for ' + escapeHtml(scopeLabel) + '.</li>';
         } else {
           candEl.innerHTML = candidates.slice(0, 5).map(function (e) {
             const gaps = getEntryGaps(e);
             const rev = e.review || {};
             return '<li class="compact-item"><div><div style="font-weight:600;">' + escapeHtml(e.title) + '</div>' +
-              '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">' + importanceBadgeHtml(e.importance) + ' <span class="badge">' + escapeHtml(e.potentialUse) + '</span></div>' +
+              '<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">' + importanceBadgeHtml(e.importance) + ' <span class="badge">' + escapeHtml(e.potentialUse) + '</span> <span style="font-size:11.5px;">' + escapeHtml(e.date) + '</span></div>' +
               (rev.measurableResult ? '<div style="font-size:12px; color:var(--success); margin-top:2px;">Result: ' + escapeHtml(rev.measurableResult) + '</div>' : '') +
               (gaps.length ? '<div style="font-size:11.5px; color:var(--warn); margin-top:2px;">Verify: ' + escapeHtml(gaps.join(" | ")) + '</div>' : '') +
               '</div><button type="button" class="btn btn-sm btn-secondary" data-action="review-entry" data-id="' + escapeHtml(e.id) + '">Review</button></li>';
@@ -1337,17 +1622,18 @@
 
         const gapsEl = document.getElementById("dashGapsList");
         if (gapItems.length === 0) {
-          gapsEl.innerHTML = '<li class="empty-state">' + (active.length === 0 ? 'No entries logged yet.' : 'All active entries have evidence references and metrics recorded.') + '</li>';
+          gapsEl.innerHTML = '<li class="empty-state">' + (active.length === 0 ? 'No active entries in ' + escapeHtml(scopeLabel) + '.' : 'All active entries have evidence references and metrics recorded.') + '</li>';
         } else {
           gapsEl.innerHTML = gapItems.slice().sort(function (a, b) { return scoreCandidate(b) - scoreCandidate(a); }).slice(0, 6).map(function (e) {
             const gaps = getEntryGaps(e);
-            return '<li class="compact-item"><div><div style="font-weight:600;">' + escapeHtml(e.title) + '</div>' +
+            return '<li class="compact-item"><div><div style="font-weight:600;">' + escapeHtml(e.title) + ' <span style="font-weight:400; font-size:11.5px; color:var(--text-muted);">(' + escapeHtml(e.date) + ')</span></div>' +
               '<div style="margin-top:3px;">' + gaps.map(function (g) { return '<span class="badge badge-gap" style="margin:0 4px 4px 0;">' + escapeHtml(g) + '</span>'; }).join("") + '</div></div>' +
               '<button type="button" class="btn btn-sm btn-secondary" data-action="review-entry" data-id="' + escapeHtml(e.id) + '">Fix</button></li>';
           }).join("");
         }
       }
 
+      /* ==================== FULL LEDGER ==================== */
       function getFilteredLedgerEntries() {
         const q = document.getElementById("flt_search").value.trim().toLowerCase();
         const from = document.getElementById("flt_dateFrom").value;
@@ -1363,6 +1649,7 @@
         return entries.filter(function (e) {
           if (arch === "active" && e.archived) return false;
           if (arch === "archived" && !e.archived) return false;
+          if (globalYearFilter !== "all" && !from && !to && (!e.date || e.date.slice(0, 4) !== globalYearFilter)) return false;
           if (from && e.date < from) return false;
           if (to && e.date > to) return false;
           if (alq && e.alq !== alq) return false;
@@ -1388,7 +1675,7 @@
           return ledgerSortAsc ? cmp : -cmp;
         });
 
-        document.getElementById("ledgerCountSummary").textContent = "Showing " + filtered.length + " of " + entries.length + " entries.";
+        document.getElementById("ledgerCountSummary").textContent = "Showing " + filtered.length + " of " + entries.length + " total multi-year entries.";
         const tbody = document.getElementById("ledgerTableBody");
         if (filtered.length === 0) {
           tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No entries match filters.</td></tr>';
@@ -1398,7 +1685,7 @@
           const gaps = getEntryGaps(e);
           const rev = e.review || {};
           return '<tr class="' + (e.archived ? "archived-row" : "") + '">' +
-            '<td style="white-space:nowrap; font-weight:600;">' + escapeHtml(e.date) + '</td>' +
+            '<td style="white-space:nowrap; font-weight:600;">' + escapeHtml(e.date) + (e.archived ? '<div><span class="badge">Archived</span></div>' : '') + '</td>' +
             '<td style="min-width:200px;"><div style="font-weight:600;">' + escapeHtml(e.title) + '</div><div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(e.workCompleted) + '</div>' +
             (rev.measurableResult ? '<div style="font-size:12px; color:var(--success); margin-top:2px;"><strong>Result:</strong> ' + escapeHtml(rev.measurableResult) + '</div>' : '') + '</td>' +
             '<td>' + escapeHtml(e.alq) + '</td>' +
@@ -1421,10 +1708,11 @@
         renderLedger();
       }
 
+      /* ==================== MONTHLY REVIEW ==================== */
       function renderReviewSelector() {
         const mode = document.getElementById("rev_filterMode").value;
         const q = document.getElementById("rev_search").value.trim().toLowerCase();
-        let list = entries.filter(function (e) { return !e.archived; });
+        let list = getScopedActiveEntries();
         if (mode === "priority") list = list.filter(isTopCandidate);
         else if (mode === "gaps") list = list.filter(needsEvidenceOrMetric);
         if (q) list = list.filter(function (e) { return (e.title + " " + e.workCompleted).toLowerCase().indexOf(q) !== -1; });
@@ -1471,22 +1759,42 @@
         document.getElementById("mr_recommendedUse").value = rev.recommendedUse || "";
       }
 
+      /* ==================== MULTI-YEAR + SCOD EXPORT ==================== */
       function getMatchingExportPool() {
         const from = document.getElementById("exp_from").value;
         const to = document.getElementById("exp_to").value;
         const pu = document.getElementById("exp_filterUse").value;
+        const incArch = document.getElementById("exp_includeArchived").value === "all";
         return entries
-          .filter(function (e) { return !e.archived; })
+          .filter(function (e) { return incArch || !e.archived; })
           .filter(function (e) { return (!from || e.date >= from) && (!to || e.date <= to); })
           .filter(function (e) { return !pu || e.potentialUse === pu || (e.review && e.review.recommendedUse === pu); })
           .sort(function (a, b) { return a.date.localeCompare(b.date); });
+      }
+
+      function applyExportPeriodSelection() {
+        const yr = document.getElementById("exp_year").value || String(currentYearNum());
+        const preset = document.getElementById("exp_preset").value;
+        if (preset !== "all") {
+          const pair = computePresetDates(yr, preset);
+          document.getElementById("exp_from").value = pair[0];
+          document.getElementById("exp_to").value = pair;
+        } else {
+          document.getElementById("exp_from").value = "";
+          document.getElementById("exp_to").value = "";
+        }
+        refreshExportCandidates(true);
       }
 
       function refreshExportCandidates(autoSelectDefaults) {
         const pool = getMatchingExportPool();
         if (autoSelectDefaults || selectedExportIds.size === 0) {
           selectedExportIds.clear();
-          pool.forEach(function (e) { if (isTopCandidate(e)) selectedExportIds.add(e.id); });
+          pool.forEach(function (e) {
+            if (e.importance !== "Routine" || ["Quarterly Award", "Annual Award", "EPB", "Deployment Decoration"].indexOf(e.potentialUse) !== -1) {
+              selectedExportIds.add(e.id);
+            }
+          });
           if (selectedExportIds.size === 0) pool.forEach(function (e) { selectedExportIds.add(e.id); });
         }
         renderExportChecklist(pool);
@@ -1498,7 +1806,7 @@
         const selectedCount = pool.filter(function (e) { return selectedExportIds.has(e.id); }).length;
         document.getElementById("expSelectionCount").textContent = selectedCount + "/" + pool.length + " selected";
         if (pool.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No entries in range.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No entries in selected rating window.</td></tr>';
           return;
         }
         tbody.innerHTML = pool.map(function (e) {
@@ -1522,8 +1830,8 @@
         const lines = [
           "TRANSFER SUMMARY FOR EPB/AWARD REVIEW",
           "================================================",
-          "Generated: " + todayIso() + " | Range: " + periodLabel,
-          "Entries: " + selected.length + " (Factual candidates & verification gaps)",
+          "Generated: " + todayIso() + " | Rating Window: " + periodLabel,
+          "Selected Entries: " + selected.length + " (Factual candidates & verification gaps)",
           "================================================", ""
         ];
 
@@ -1554,6 +1862,7 @@
         document.getElementById("exportPlainText").value = lines.join("\n");
       }
 
+      /* ==================== SHARE / EXPORT / IMPORT ==================== */
       function downloadBlob(content, filename, mimeType) {
         const blob = new Blob([content], { type: mimeType });
         const url = URL.createObjectURL(blob);
@@ -1565,18 +1874,20 @@
 
       async function shareOrDownloadBackup() {
         meta.lastBackupAt = new Date().toISOString();
-        saveState();
-        const jsonStr = JSON.stringify({ app: "CY27 Productivity Ledger", schemaVersion: 3, savedAt: meta.lastBackupAt, entries: entries }, null, 2);
-        const filename = "CY27_Ledger_Backup_" + todayIso() + ".json";
-        try {
-          const file = new File([jsonStr], filename, { type: "application/json" });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: "CY27 Ledger Backup" });
-            showToast("Backup shared / saved.");
-            return;
+        saveState(false);
+        const jsonStr = JSON.stringify(buildMasterPayload(), null, 2);
+        const filename = "EPB_Tracker_Backup_" + todayIso() + ".json";
+        if (isMobileDevice && navigator.canShare) {
+          try {
+            const file = new File([jsonStr], filename, { type: "application/json" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: "EPB Tracker Backup" });
+              showToast("Backup shared / saved.");
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
           }
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
         }
         downloadBlob(jsonStr, filename, "application/json;charset=utf-8");
         showToast("Backup downloaded.");
@@ -1623,7 +1934,7 @@
             r.supportedCapability, r.missionLinkage, r.evidenceRetained, r.missingMetric, r.recommendedUse
           ].map(csvCell).join(","));
         });
-        downloadBlob("\uFEFF" + rows.join("\r\n"), "CY27_Ledger_" + todayIso() + ".csv", "text/csv;charset=utf-8");
+        downloadBlob("\uFEFF" + rows.join("\r\n"), "EPB_Tracker_" + (filteredOnly ? "Filtered_" : "") + todayIso() + ".csv", "text/csv;charset=utf-8");
         showToast("CSV exported.");
       }
 
@@ -1648,14 +1959,32 @@
         return rows;
       }
 
+      function refreshAllViews() {
+        renderDashboard();
+        renderLedger();
+        renderReviewSelector();
+        renderReviewDetail();
+        refreshExportCandidates(false);
+      }
+
+      /* ==================== EVENTS ==================== */
       function bindEvents() {
+        window.addEventListener("beforeunload", function (e) {
+          if (desktopFilePickerSupported && !masterFileHandle && hasUnsavedDiskChanges && entries.length > 0) {
+            e.preventDefault();
+            e.returnValue = "";
+          }
+        });
+
         document.addEventListener("click", function (e) {
           const target = e.target.closest("[data-action]");
           if (!target) return;
           const act = target.getAttribute("data-action");
           const id = target.getAttribute("data-id");
 
-          if (act === "go-tab") switchTab(target.getAttribute("data-target"));
+          if (act === "open-master-file") openMasterFile();
+          else if (act === "create-master-file") createNewMasterFile();
+          else if (act === "go-tab") switchTab(target.getAttribute("data-target"));
           else if (act === "new-quicklog") { resetQuickLogForm(); switchTab("quicklog"); }
           else if (act === "share-backup") shareOrDownloadBackup();
           else if (act === "share-summary") shareSummaryText();
@@ -1679,6 +2008,14 @@
           }
           else if (act === "filter-ledger-open") { resetLedgerFilters(); document.getElementById("flt_status").value = "Ongoing"; switchTab("ledger"); }
           else if (act === "reset-ledger-filters") resetLedgerFilters();
+          else if (act === "archive-filtered") {
+            const candidatesToArchive = getFilteredLedgerEntries().filter(function (x) { return !x.archived && x.status === "Completed"; });
+            if (!candidatesToArchive.length) { showToast("No active completed entries in current filter."); return; }
+            if (confirm("Archive " + candidatesToArchive.length + " completed entry/entries from the current view? (They remain saved under Archived for future decorations.)")) {
+              candidatesToArchive.forEach(function (x) { x.archived = true; x.updatedAt = new Date().toISOString(); });
+              saveState(true); refreshAllViews(); showToast("Archived " + candidatesToArchive.length + " closed-cycle entries.");
+            }
+          }
           else if (act === "export-csv-filtered") exportCsv(true);
           else if (act === "export-csv-all") exportCsv(false);
           else if (act === "sort-ledger") {
@@ -1693,18 +2030,18 @@
             if (orig) {
               const copy = JSON.parse(JSON.stringify(orig));
               copy.id = generateId(); copy.date = todayIso(); copy.title = orig.title + " (Copy)";
-              entries.unshift(copy); saveState(); renderLedger(); showToast("Duplicated.");
+              entries.unshift(copy); saveState(true); renderLedger(); showToast("Duplicated.");
             }
           }
           else if (act === "archive-entry") {
             const item = entries.find(function (x) { return x.id === id; });
-            if (item) { item.archived = !item.archived; saveState(); renderLedger(); }
+            if (item) { item.archived = !item.archived; saveState(true); renderLedger(); }
           }
           else if (act === "delete-entry") {
             const item = entries.find(function (x) { return x.id === id; });
             if (item && confirm('Delete "' + item.title + '"?')) {
               entries = entries.filter(function (x) { return x.id !== id; });
-              saveState(); renderLedger(); showToast("Deleted.");
+              saveState(true); renderLedger(); showToast("Deleted.");
             }
           }
           else if (act === "select-review") { activeReviewId = id; renderReviewSelector(); renderReviewDetail(); }
@@ -1714,7 +2051,7 @@
             const pool = getMatchingExportPool();
             selectedExportIds.clear();
             if (mode === "all") pool.forEach(function (x) { selectedExportIds.add(x.id); });
-            else if (mode === "candidates") pool.forEach(function (x) { if (isTopCandidate(x)) selectedExportIds.add(x.id); });
+            else if (mode === "candidates") pool.forEach(function (x) { if (x.importance !== "Routine" || ["Quarterly Award", "Annual Award", "EPB", "Deployment Decoration"].indexOf(x.potentialUse) !== -1) selectedExportIds.add(x.id); });
             renderExportChecklist(pool); generateTransferSummaryText(pool);
           }
           else if (act === "copy-summary") {
@@ -1722,16 +2059,16 @@
             if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { showToast("Copied!"); });
           }
           else if (act === "download-summary") {
-            downloadBlob(document.getElementById("exportPlainText").value, "CY27_Summary_" + todayIso() + ".txt", "text/plain;charset=utf-8");
+            downloadBlob(document.getElementById("exportPlainText").value, "EPB_Transfer_Summary_" + todayIso() + ".txt", "text/plain;charset=utf-8");
           }
           else if (act === "clear-all") {
-            if (confirm("Erase ALL entries on this device?")) { entries = []; saveState(); renderDashboard(); showToast("Cleared."); }
+            if (confirm("Erase ALL entries on this device?")) { entries = []; saveState(true); refreshAllViews(); showToast("Cleared."); }
           }
         });
 
         document.getElementById("quickLogForm").addEventListener("submit", function (e) {
           e.preventDefault();
-          if (collectAndUpsertQuickLog()) { showToast("Saved on device."); resetQuickLogForm(); switchTab("dashboard"); }
+          if (collectAndUpsertQuickLog()) { showToast(masterFileHandle ? "Saved to Master File." : "Saved on device."); resetQuickLogForm(); switchTab("dashboard"); }
         });
 
         document.getElementById("monthlyReviewForm").addEventListener("submit", function (e) {
@@ -1751,7 +2088,7 @@
             recommendedUse: recUse
           };
           if (recUse && item.potentialUse === "Not Yet Determined") item.potentialUse = recUse;
-          saveState(); renderReviewSelector(); renderReviewDetail(); showToast("Review saved.");
+          saveState(true); renderReviewSelector(); renderReviewDetail(); showToast("Review saved.");
         });
 
         document.addEventListener("input", function (e) {
@@ -1761,15 +2098,13 @@
         });
 
         document.addEventListener("change", function (e) {
+          if (e.target.id === "globalYearScope") {
+            globalYearFilter = e.target.value;
+            refreshAllViews();
+          }
           if (e.target.classList.contains("ledger-filter-change")) renderLedger();
           if (e.target.id === "rev_filterMode") renderReviewSelector();
-          if (e.target.id === "exp_preset") {
-            const ranges = { "all": ["", ""], "cy27_q1": ["2027-01-01", "2027-03-31"], "cy27_q2": ["2027-04-01", "2027-06-30"], "cy27_q3": ["2027-07-01", "2027-09-30"], "cy27_q4": ["2027-10-01", "2027-12-31"], "cy27_full": ["2027-01-01", "2027-12-31"] };
-            const pair = ranges[e.target.value] || ["", ""];
-            document.getElementById("exp_from").value = pair[0];
-            document.getElementById("exp_to").value = pair[1];
-            refreshExportCandidates(true);
-          }
+          if (e.target.id === "exp_preset" || e.target.id === "exp_year") applyExportPeriodSelection();
           if (e.target.classList.contains("export-filter-change")) refreshExportCandidates(false);
           if (e.target.classList.contains("export-row-check")) {
             const rowId = e.target.getAttribute("data-id");
@@ -1785,14 +2120,14 @@
             r.onload = function (ev) {
               try {
                 const parsed = JSON.parse(ev.target.result);
-                const arr = (Array.isArray(parsed) ? parsed : parsed.entries).filter(function (x) { return x && x.title; }).map(sanitizeEntryObject);
+                const arr = (Array.isArray(parsed) ? parsed : parsed.entries).filter(function (x) { return x && x.title && !/^\[Sample\]/i.test(x.title); }).map(sanitizeEntryObject);
                 if (mode === "replace") entries = arr;
                 else {
                   const map = new Map(entries.map(function (x) { return [x.id, x]; }));
                   arr.forEach(function (x) { map.set(x.id, x); });
                   entries = Array.from(map.values()).sort(function (a, b) { return b.date.localeCompare(a.date); });
                 }
-                saveState(); renderDashboard(); showToast("Restored " + arr.length + " entries.");
+                saveState(true); refreshAllViews(); showToast("Restored " + arr.length + " entries.");
               } catch (err) { alert("Invalid JSON backup."); }
               e.target.value = "";
             };
@@ -1816,6 +2151,7 @@
                   const item = sanitizeEntryObject({
                     id: col(rows[i], "ID") || generateId(),
                     date: col(rows[i], "Date") || todayIso(),
+                    archived: /^yes$/i.test(col(rows[i], "Archived")),
                     workType: col(rows[i], "Work Type"),
                     alq: col(rows[i], "Primary ALQ"),
                     title: title,
@@ -1828,12 +2164,23 @@
                     suspenseDate: col(rows[i], "Suspense Date"),
                     importance: col(rows[i], "Importance"),
                     potentialUse: col(rows[i], "Potential Use"),
-                    tags: col(rows[i], "Tags") ? col(rows[i], "Tags").split(";").map(function (t) { return t.trim(); }) : []
+                    tags: col(rows[i], "Tags") ? col(rows[i], "Tags").split(";").map(function (t) { return t.trim(); }) : [],
+                    review: {
+                      problem: col(rows[i], "Review: Problem or Constraint"),
+                      leadershipAction: col(rows[i], "Review: Leadership Action"),
+                      method: col(rows[i], "Review: Method"),
+                      measurableResult: col(rows[i], "Review: Measurable Result"),
+                      supportedCapability: col(rows[i], "Review: Supported Capability"),
+                      missionLinkage: col(rows[i], "Review: Mission Linkage"),
+                      evidenceRetained: col(rows[i], "Review: Evidence Retained"),
+                      missingMetric: col(rows[i], "Review: Missing Metric or Follow-Up"),
+                      recommendedUse: col(rows[i], "Review: Recommended Future Use")
+                    }
                   });
                   map.set(item.id, item); count++;
                 }
                 entries = Array.from(map.values()).sort(function (a, b) { return b.date.localeCompare(a.date); });
-                saveState(); renderDashboard(); showToast("Imported " + count + " CSV entries.");
+                saveState(true); refreshAllViews(); showToast("Imported " + count + " CSV entries.");
               } catch (err) { alert("CSV import error."); }
               e.target.value = "";
             };
@@ -1845,6 +2192,7 @@
       loadState();
       initControls();
       bindEvents();
+      updateMasterBanner();
       updateBackupBanner();
       updateStorageStats();
       renderDashboard();
