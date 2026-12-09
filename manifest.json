@@ -1,7 +1,7 @@
 {
   "name": "EPB & Accomplishment Tracker",
   "short_name": "EPB Tracker",
-  "description": "Offline-first factual productivity, award, and EPB accomplishment tracker.",
+  "description": "Multi-year offline productivity, award, and EPB accomplishment tracker.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
